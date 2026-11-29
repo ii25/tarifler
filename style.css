@@ -59,7 +59,7 @@
   /* arama kutusunun en büyük genişliği; sayfa daraldıkça kutu kendiliğinden küçülür */
   --arama-genislik: 200px;
   /* mobil görünümde tarif başlığı satırının arka plan rengi */
-  --renk-mobil-baslik-arka: #3f3e4c;
+  --renk-mobil-baslik-arka: linear-gradient(0.25turn, rgba(145, 142, 163, 0.95), rgba(123, 124, 138, 0.91), rgba(145, 142, 163, 0.95));
 
   /* Yazı ve ikon boyutları (masaüstü değerleri; mobil değerleri aşağıdaki @media bloğunda) */
   --logo-ikon: 36px;
@@ -123,7 +123,7 @@
   --renk-beyaz: #ffffff;
   --renk-siyah: #000000;
   /* kart başlıkları (Malzemeler, Hazırlanışı) */
-  --renk-baslik: #575757;
+  --renk-baslik: #686868;
   /* miktar kutusu ve "g" birimi */
   --renk-miktar: #008231;
   /* tablo ve bilgi satırı alt çizgisi */
@@ -167,7 +167,7 @@
     --kart-ikon: 32px;
     --gorsel-kart-bosluk: 16px; /* MOBİL: tarif görseli ile Malzemeler kartı arasındaki ek boşluk. Artırırsanız kart aşağı iner, görselle kart arası açılır; 0px yaparsanız eski görünüme döner */
     --oyuk-derinlik: 40px; /* mobil: oyuğun derinliği. Oyuğun genişliği ayarlanmaz; kartın iki kenarına kadar uzanır (aşağıda .card:first-child::before) */
-    --kart-baslik-yazi: 18px;
+    --kart-baslik-yazi: 17px;
     --malzeme-yazi: 17px;
     --metin-yazi: 16px;
     --adim-baslik-yazi: 17px;
@@ -302,7 +302,7 @@ body {
 /* FULL WIDTH HEADER */
 .header {
   width: 100%;
-  background-color: rgba(48, 47, 57, 0.96);
+  background: linear-gradient(0.25turn, rgba(43, 41, 54, 0.95), rgba(49, 50, 65, 0.91), rgba(46, 44, 58, 0.95));
   color: var(--renk-beyaz);
 }
 /* Ortak container */
@@ -638,8 +638,8 @@ body {
   .header .recipe-title-container-double {
     margin: 6px -1rem 0;
     padding: 6px 1rem 8px;
-    background-color: var(--renk-mobil-baslik-arka);
-  }
+    background: var(--renk-mobil-baslik-arka);
+      }
   .header .recipe-title-line h1,
   .header .recipe-title-line-single h1,
   .header .recipe-title-line-double h1,
@@ -1268,7 +1268,7 @@ ul li::marker {
   color: rgba(255, 255, 255, 0.541);
   position: absolute;
   z-index: 999;
-  background-color: rgba(48, 47, 57, 0.96);
+  background-color: rgba(40, 38, 61, 0.5); 
 }
 
 .banner {
@@ -1323,9 +1323,7 @@ ul li::marker {
   display: none;
 }
 @media (max-width: 768px) {
-  .index-header {
-    background-color: rgba(48, 47, 57, 0.96); /* tarif sayfalarındaki .header ile aynı renk */
-  }
+
   .index-header .imza {
     display: none; /* tarif sayfası header'ında imza yok */
   }
@@ -1403,7 +1401,7 @@ ul li::marker {
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 0; /* stroke miras alınır, sıfırlamazsak dolgu ince görünür */
   /* ...önceki kodun aynısı... */
-  filter: url(#stamp);
+  
 }
 
 .index-results-dropdown {
@@ -1609,7 +1607,7 @@ ul li::marker {
   .icon-text-mal,
   .icon-text-haz {
     position: static;
-    margin-bottom: 0;
+    margin-bottom: 25px;
   }
   /* Kart içinde kaydırma yok: liste kartla birlikte uzar */
   .table-container,
@@ -1620,6 +1618,9 @@ ul li::marker {
   .table-container.devam-var {
     -webkit-mask-image: none;
     mask-image: none;
+  }
+  .table-container {
+    border-top: 1px solid var(--renk-cizgi);
   }
 }
 /* Mobil Kart Düzeni. */
