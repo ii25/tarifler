@@ -993,6 +993,122 @@ table.malzeme-tablosu tr:hover {
   background-color: rgba(253, 253, 253, 0.769);
   animation: none; /* Üzerine gelince nabız animasyonu dursun */
 }
+/* ===== TOPLAM KUTUSU =====
+   Ana malzeme satırının hemen üstündeki satırdır (recipe.js, addMainRow). Kutu, ana malzemeye rakam girilince
+   yumuşakça belirir; miktar silinince kaybolur. Kutu gizliyken satır yerinde kalır, böylece liste aşağı yukarı sıçramaz.
+   Satır yüksekliği diğer malzeme satırlarıyla aynıdır (.cell-header: 20px + 26px + 20px).
+   Kutu iki parçadan oluşur: solda kısaltma etiketi (varsayılan "TOP"), sağda rakam ve "g".
+   Kutunun SAĞ kenarı, alttaki gram sonuçlarının sağ kenarına göre ayarlıdır: yazının sağ ucu alttaki "g" harfleriyle aynı hizada biter,
+   kenarlık ve iç boşluk kutuyu hafifçe sağa taşar. Kutu genişliği içeriğe göre belirlenir ve gerekirse sola doğru uzar.
+   Görünümü değiştirmek için sadece aşağıdaki değişkenleri düzenleyin (mobil için ayrı değer gerekirse
+   @media (max-width: 768px) içinde aynı değişkeni yeniden yazın). */
+:root {
+  /* Rakam ve "g" (diğer satırlardaki gram sonucuyla aynı) */
+  --toplam-yazi: var(--malzeme-yazi); /* yazı boyutu */
+  --toplam-font: inherit; /* yazı tipi (inherit = diğer satırlarla aynı) */
+  --toplam-kalinlik: normal; /* yazı kalınlığı (normal = diğer satırlarla aynı; kalın için 700) */
+  --toplam-renk: #666666; /* yazı rengi */
+  --toplam-ic-yan: 8px; /* rakam ile kutunun sağ kenarı arasındaki boşluk (kutunun sağ kenarı bu kadar dışarı taşar, yazı alttaki gramlarla hizalı kalır) */
+  /* Kısaltma etiketi (kutunun solundaki koyu parça) */
+  --toplam-etiket-yazi: "TOP"; /* etiketin metni: tırnak içinde yazın (örn. "TOPLAM") */
+  --toplam-etiket-goster: flex; /* etiketi gizlemek için none yazın */
+  --toplam-etiket-font: var(--font-dar); /* etiketin yazı tipi */
+  --toplam-etiket-boyut: var(--malzeme-yazi); /* etiketin yazı boyutu */
+  --toplam-etiket-kalinlik: normal; /* etiketin kalınlığı */
+  --toplam-etiket-harf-araligi: 0.5px; /* etiketin harf aralığı */
+  --toplam-etiket-renk: #ffffff; /* etiketin yazı rengi */
+  --toplam-etiket-arka: #c2c2c2; /* etiketin arka plan rengi */
+  --toplam-etiket-ic-yan: 8px; /* etiket yazısının iki yanındaki boşluk */
+  /* Kutu */
+  --toplam-arka: #f2f2f2; /* rakam bölümünün arka plan rengi */
+  --toplam-kenar-kalinlik: 1px; /* kenarlık kalınlığı (0px = kenarlık yok) */
+  --toplam-kenar-renk: #dcdcdc; /* kenarlık rengi */
+  --toplam-kose: 6px; /* köşe yuvarlaklığı */
+  --toplam-dikey-bosluk: 9px; /* kutunun satırın üstünden ve altından içeri boşluğu */
+  /* Animasyon */
+  --toplam-animasyon: 0.45s; /* belirme / kaybolma süresi */
+  --toplam-kayma: 6px; /* belirirken kutunun yukarıdan ne kadar aşağı kayarak yerine oturacağı (0px = kayma yok) */
+}
+.malzeme-tablosu td:nth-child(1) > .toplam-yer {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 20px 0; /* .cell-header ile aynı: satır yüksekliği diğer satırlarla eşit kalır */
+  line-height: 26px;
+  font-size: var(--malzeme-yazi);
+  visibility: hidden;
+}
+/* Toplam satırında üzerine gelince renk değişmesin */
+table.malzeme-tablosu tr.toplam-satir:hover {
+  background-color: transparent;
+}
+.malzeme-tablosu .toplam-satir td:nth-child(2) {
+  align-items: stretch; /* kutu satırın yüksekliğine yayılır */
+  justify-content: flex-end; /* kutu sağa yaslanır; genişse sola doğru uzar */
+  overflow: visible;
+}
+.toplam-kutu {
+  box-sizing: border-box;
+  flex: 0 0 auto; /* genişlik içeriğe göre */
+  margin: var(--toplam-dikey-bosluk) calc((var(--toplam-ic-yan) + var(--toplam-kenar-kalinlik)) * -1) var(--toplam-dikey-bosluk) 0; /* sağda eksi boşluk: yazının sağ ucu alttaki gramlarla hizalanır */
+  display: flex;
+  align-items: stretch;
+  overflow: hidden; /* köşe yuvarlaklığı etiketi de keser */
+  white-space: nowrap;
+  font-family: var(--toplam-font);
+  font-size: var(--toplam-yazi);
+  line-height: inherit; /* diğer satırların gram sonucuyla aynı satır yüksekliği */
+  letter-spacing: inherit;
+  font-weight: var(--toplam-kalinlik);
+  color: var(--toplam-renk);
+  background-color: var(--toplam-arka);
+  border: var(--toplam-kenar-kalinlik) solid var(--toplam-kenar-renk);
+  border-radius: var(--toplam-kose);
+  /* Gizli hali */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(var(--toplam-kayma) * -1)) scale(0.96);
+  pointer-events: none;
+  transition:
+    opacity var(--toplam-animasyon) ease,
+    transform var(--toplam-animasyon) ease,
+    visibility 0s linear var(--toplam-animasyon); /* kaybolurken görünmezlik, animasyon bitince devreye girer */
+}
+/* Kısaltma etiketi: metni --toplam-etiket-yazi değişkeninden gelir */
+.toplam-kutu::before {
+  content: var(--toplam-etiket-yazi);
+  display: var(--toplam-etiket-goster);
+  align-items: center;
+  padding: 0 var(--toplam-etiket-ic-yan);
+  margin-right: var(--toplam-ic-yan); /* etiket ile rakam arası boşluk */
+  font-family: var(--toplam-etiket-font);
+  font-size: var(--toplam-etiket-boyut);
+  font-weight: var(--toplam-etiket-kalinlik);
+  letter-spacing: var(--toplam-etiket-harf-araligi);
+  color: var(--toplam-etiket-renk);
+  background-color: var(--toplam-etiket-arka);
+}
+.toplam-deger {
+  display: flex;
+  align-items: center;
+  padding-right: var(--toplam-ic-yan);
+}
+.toplam-kutu.gorunur {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--toplam-animasyon) ease,
+    transform var(--toplam-animasyon) ease,
+    visibility 0s; /* belirirken hemen görünür olur, böylece animasyon izlenir */
+}
+/* Hareketi azaltmak isteyenler için: kayma ve küçülme olmaz, yalnızca yumuşak solma kalır */
+@media (prefers-reduced-motion: reduce) {
+  .toplam-kutu,
+  .toplam-kutu.gorunur {
+    transform: none;
+  }
+}
+/* Toplam kutusu. */
 /* Input alanı */
 /* Dropdown satır */
 /* Dropdown satır */

@@ -7,6 +7,8 @@
 
 let anaMalzemeInput = null;
 let anaMalzemeUnit = null;
+let toplamKutu = null; // ana malzeme satırının üstündeki "toplam" kutusu
+let toplamDeger = null; // kutunun içindeki rakam
 const malzemeBody = document.getElementById("malzemeBody");
 
 // Genel bilgi satırı: kart başlığının altında sabit durur (liste scroll olsa da kaymaz)
@@ -30,6 +32,18 @@ function baslikIpucu(row) {
 
 // Ana malzeme satırı (miktar buraya girilir, diğerleri yüzdeye göre hesaplanır)
 function addMainRow(name, description = "") {
+  // Toplam satırı: ana malzeme satırının hemen üstünde durur.
+  // İçindeki kutu, ana malzemeye rakam girilince görünür (görünüm: style.css, "TOPLAM KUTUSU" bölümü).
+  const toplamSatiri = document.createElement("tr");
+  toplamSatiri.className = "toplam-satir";
+  toplamSatiri.innerHTML = `
+    <td><span class="toplam-yer" aria-hidden="true">&nbsp;</span></td>
+    <td><span class="toplam-kutu" aria-hidden="true"><span class="toplam-deger"></span></span></td>
+  `;
+  malzemeBody.appendChild(toplamSatiri);
+  toplamKutu = toplamSatiri.querySelector(".toplam-kutu");
+  toplamDeger = toplamSatiri.querySelector(".toplam-deger");
+
   const row = document.createElement("tr");
   row.innerHTML = `
     <td>
@@ -80,10 +94,12 @@ function hesapla() {
   if (!miktar || miktar === 0) {
     anaMalzemeUnit.style.display = "none";
     hesapSonucList.forEach(el => el.textContent = "");
+    toplamGoster(0); // miktar yoksa toplam kutusu gizlenir
     return;
   }
 
   anaMalzemeUnit.style.display = "inline";
+  let toplam = miktar; // ana malzeme + ekranda görünen diğer satırların gramları
   hesapSonucList.forEach(el => {
     let sonuc = 0;
     if (el.dataset.type === "dropdown") {
@@ -109,7 +125,18 @@ function hesapla() {
       sonuc = "";
     }
     el.textContent = sonuc ? sonuc + " g" : "";
+    toplam += Number(sonuc) || 0; // satırda görünen değer toplanır: ekrandaki rakamlar toplamla tutarlı olur
   });
+  toplamGoster(toplam);
+}
+
+// Toplam kutusunu günceller: 0 ise gizler, değer varsa gösterir (animasyon style.css içinde)
+function toplamGoster(toplam) {
+  if (!toplamKutu) return;
+  const goster = toplam > 0;
+  if (goster) toplamDeger.textContent = Math.round(toplam) + " g"; // diğer satırlarla aynı biçim: "660 g"
+  toplamKutu.classList.toggle("gorunur", goster);
+  toplamKutu.setAttribute("aria-hidden", goster ? "false" : "true");
 }
 
 function generateId(prefix) {
