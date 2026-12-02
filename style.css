@@ -930,29 +930,53 @@ table.malzeme-tablosu tr:hover {
   padding-bottom: 20px;
 }
 
-/* Input alanı ve "g" yazısını hizalamak için kapsayıcı */
+/* Ana malzeme miktar kutusu: rakam ve "g" birlikte, üstteki toplam kutusuyla aynı genişlikte ve aynı hizada bir kutu oluşturur.
+   Kutunun çerçevesi normalde görünmez; üzerine gelince hafif, tıklanıp yazılırken (odakta) toplam kutusuna benzer şekilde belirir.
+   Genişlik, yükseklik boşlukları, kenarlık kalınlığı, köşe yuvarlaklığı ve sağ hizalama toplam kutusunun değişkenlerinden gelir
+   (aşağıdaki "TOPLAM KUTUSU" bölümü: --toplam-genislik, --toplam-dikey-bosluk, --toplam-kenar-kalinlik, --toplam-kose, --toplam-ic-yan).
+   Odak ve üzerine gelme renkleri aynı bölümdeki --girdi-... değişkenleridir. */
 .input-container {
-  width: 100%; /* gram sütununun tamamı */
+  box-sizing: border-box;
+  flex: 0 0 var(--toplam-genislik);
+  width: var(--toplam-genislik);
+  margin: var(--toplam-dikey-bosluk) calc((var(--toplam-ic-yan) + var(--toplam-kenar-kalinlik)) * -1) var(--toplam-dikey-bosluk) 0; /* sağda eksi boşluk: "g" alttaki gramlarla hizalanır */
+  padding-right: var(--toplam-ic-yan);
   display: flex;
-  align-items: center;
-  /* input ve span'ı dikey olarak ortalar */
+  align-items: center; /* input ve span'ı dikey olarak ortalar */
   color: var(--renk-miktar);
   font-size: 21px;
+  border: var(--toplam-kenar-kalinlik) solid transparent;
+  border-radius: var(--toplam-kose);
+  background-color: transparent;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+.input-container:hover {
+  border-color: var(--girdi-hover-kenar);
+}
+/* Odak kuralı hover'ın ALTINDA durmalı: tıklanıp yazılırken odak görünümü geçerli olsun */
+.input-container:focus-within {
+  border-color: var(--girdi-odak-kenar);
+  background-color: var(--girdi-odak-arka);
+}
+/* Ana malzeme satırının hücresi: kutu satırın yüksekliğine yayılır, sola doğru uzayabilir */
+.malzeme-tablosu td.input-hucre {
+  align-items: stretch;
+  justify-content: flex-end;
+  overflow: visible;
 }
 #anaMalzeme {
-  width: 100%; /* Genişliği hücrenin tamamına yay */
-  height: 100%; /* Yüksekliği de hücrenin tamamına yay */
+  flex: 1 1 auto;
+  min-width: 0; /* kutu daralınca input da küçülebilsin */
+  align-self: stretch; /* kutunun yüksekliğini doldurur: kutunun her yerine tıklayınca yazılabilir, yazı dikeyde ortalanır */
   margin: 0; /* Dış boşlukları kaldır */
-  padding-right: 3px; /* Sağ tarafa yer açmak için padding ekleyin */
+  padding: 0 3px 0 0; /* sağ: rakam ile "g" arası */
   box-sizing: border-box; /* Kenarlık ve padding dahil olmak üzere genişliği yönet */
-  border: 1px solid rgba(255, 255, 255, 0);
+  border: 0; /* çerçeve artık .input-container'da */
   outline: none; /* Odak çizgisi yok */
   color: var(--renk-miktar);
-  background-color: rgba(253, 253, 253, 0);
+  background-color: transparent;
   font-size: var(--miktar-yazi); /* Girilen rakamların yazı boyutu */
   text-align: right; /* Rakamları sağdan başlat */
-  padding-top: 19px;
-  padding-bottom: 19px;
   -moz-appearance: textfield; /* Firefox'ta da okları kaldırmak için */
   animation: none; /* Girilen değerin animasyonu olmaması için */
 }
@@ -988,9 +1012,7 @@ table.malzeme-tablosu tr:hover {
 }
 
 /* :placeholder-shown ile aynı özgüllükte olduğu için bu kural onun ALTINDA durmalı, yoksa animasyon durmaz */
-#anaMalzeme:hover {
-  border: 1px solid #c8dbe0;
-  background-color: rgba(253, 253, 253, 0.769);
+.input-container:hover #anaMalzeme {
   animation: none; /* Üzerine gelince nabız animasyonu dursun */
 }
 /* ===== TOPLAM KUTUSU =====
@@ -999,7 +1021,7 @@ table.malzeme-tablosu tr:hover {
    Satır yüksekliği diğer malzeme satırlarıyla aynıdır (.cell-header: 20px + 26px + 20px).
    Kutu iki parçadan oluşur: solda kısaltma etiketi (varsayılan "TOP"), sağda rakam ve "g".
    Kutunun SAĞ kenarı, alttaki gram sonuçlarının sağ kenarına göre ayarlıdır: yazının sağ ucu alttaki "g" harfleriyle aynı hizada biter,
-   kenarlık ve iç boşluk kutuyu hafifçe sağa taşar. Kutu genişliği içeriğe göre belirlenir ve gerekirse sola doğru uzar.
+   kenarlık ve iç boşluk kutuyu hafifçe sağa taşar. Kutunun genişliği sabittir (--toplam-genislik) ve satırın boş olan sol tarafına doğru uzar.
    Görünümü değiştirmek için sadece aşağıdaki değişkenleri düzenleyin (mobil için ayrı değer gerekirse
    @media (max-width: 768px) içinde aynı değişkeni yeniden yazın). */
 :root {
@@ -1025,6 +1047,11 @@ table.malzeme-tablosu tr:hover {
   --toplam-kenar-renk: #dcdcdc; /* kenarlık rengi */
   --toplam-kose: 6px; /* köşe yuvarlaklığı */
   --toplam-dikey-bosluk: 9px; /* kutunun satırın üstünden ve altından içeri boşluğu */
+  --toplam-genislik: 124px; /* kutunun SABİT genişliği (etiket + en fazla 4 haneli "9999 g"); ana malzeme miktar kutusu da aynı genişliktedir. Mobil değeri aşağıdaki @media bloğunda */
+  /* Ana malzeme miktar kutusu (tıklayınca / üzerine gelince) */
+  --girdi-odak-kenar: var(--toplam-kenar-renk); /* odaktayken kenarlık rengi */
+  --girdi-odak-arka: #ffffff; /* odaktayken arka plan rengi */
+  --girdi-hover-kenar: #c8dbe0; /* üzerine gelince kenarlık rengi */
   /* Animasyon */
   --toplam-animasyon: 0.45s; /* belirme / kaybolma süresi */
   --toplam-kayma: 6px; /* belirirken kutunun yukarıdan ne kadar aşağı kayarak yerine oturacağı (0px = kayma yok) */
@@ -1048,7 +1075,8 @@ table.malzeme-tablosu tr.toplam-satir:hover {
 }
 .toplam-kutu {
   box-sizing: border-box;
-  flex: 0 0 auto; /* genişlik içeriğe göre */
+  flex: 0 0 var(--toplam-genislik); /* sabit genişlik: rakam değişince kutu oynamaz */
+  width: var(--toplam-genislik);
   margin: var(--toplam-dikey-bosluk) calc((var(--toplam-ic-yan) + var(--toplam-kenar-kalinlik)) * -1) var(--toplam-dikey-bosluk) 0; /* sağda eksi boşluk: yazının sağ ucu alttaki gramlarla hizalanır */
   display: flex;
   align-items: stretch;
@@ -1088,8 +1116,11 @@ table.malzeme-tablosu tr.toplam-satir:hover {
   background-color: var(--toplam-etiket-arka);
 }
 .toplam-deger {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   align-items: center;
+  justify-content: flex-end; /* rakamlar sağa yaslı */
   padding-right: var(--toplam-ic-yan);
 }
 .toplam-kutu.gorunur {
@@ -1106,6 +1137,11 @@ table.malzeme-tablosu tr.toplam-satir:hover {
   .toplam-kutu,
   .toplam-kutu.gorunur {
     transform: none;
+  }
+}
+@media (max-width: 768px) {
+  :root {
+    --toplam-genislik: 118px; /* mobil: kutunun sabit genişliği (yazı boyutu küçük olduğu için masaüstünden dar) */
   }
 }
 /* Toplam kutusu. */
