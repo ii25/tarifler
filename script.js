@@ -62,24 +62,49 @@ const ARAMA_LISTESI = [
   { title: "Fıstık Ezmesi", url: "fistik-ezmesi.html" },
 ];
 
+// Arama için metni sadeleştirir: büyük/küçük harf ve Türkçe harf farkı gözetilmez.
+// Örn. "ıspanak", "Ispanak", "İSPANAK" ve "ispanak" aynı sonucu bulur; "cig kofte" yazınca "Çiğ Köfte" bulunur.
+// (JavaScript'in toLowerCase'i "I" harfini "ı" değil "i" yaptığı için, ı/İ/I önce "i"ye çevrilir; ç, ğ, ö, ş, ü işaretleri kaldırılır.)
+function aramaSadelestir(metin) {
+  return metin
+    .replace(/[İIı]/g, "i")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "");
+}
+
 function search(kutu) {
   // search(this) ile çağrılırsa o arama kutusu kullanılır (ana sayfada iki arama kutusu olabilir: banner'daki ve mobil header'daki).
   // Parametresiz çağrıda (tarif sayfaları) sayfadaki arama kutusu bulunur: tarif sayfasında "searchInput", ana sayfada "index-searchInput".
   const aramaKutusu = kutu || document.getElementById("searchInput") || document.getElementById("index-searchInput");
   if (!aramaKutusu) return;
+
+  // Arama kutusuna sadece harf (Türkçe harfler dahil) ve boşluk yazılabilir; rakam, sembol ve benzerleri silinir.
+  // Yapıştırılan metin de aynı şekilde temizlenir. İzin verilen karakterleri değiştirmek için aşağıdaki desene bakın:
+  // \p{L} = her dilden harf, \p{M} = harfin üstüne gelen işaretler (şapka, nokta vb.), \s = boşluk
+  const yazilan = aramaKutusu.value;
+  const temiz = yazilan.replace(/[^\p{L}\p{M}\s]/gu, "");
+  if (temiz !== yazilan) {
+    // İmleç, silinen karakterlerden dolayı sona atlamasın: imlecin solunda kalan geçerli karakter sayısına geri konur
+    const imlec = aramaKutusu.selectionStart;
+    const yeniImlec = yazilan.slice(0, imlec).replace(/[^\p{L}\p{M}\s]/gu, "").length;
+    aramaKutusu.value = temiz;
+    aramaKutusu.setSelectionRange(yeniImlec, yeniImlec);
+  }
+
   // Sonuç listesi, arama kutusunun hemen yanındaki kardeş öğedir (her arama kutusunun kendi listesi var)
   const resultsContainer = aramaKutusu.nextElementSibling;
   if (!resultsContainer) return;
 
   // Ana sayfa (banner içeren sayfa) pages klasörünün dışında olduğu için linklere "pages/" eklenir
   const klasor = document.querySelector(".banner") ? "pages/" : "";
-  const searchTerm = aramaKutusu.value.toLowerCase();
+  const searchTerm = aramaSadelestir(aramaKutusu.value);
 
   // Sonuçlar alanını temizle
   resultsContainer.innerHTML = "";
 
   // Arama terimine göre filtrele
-  const results = ARAMA_LISTESI.filter((item) => item.title.toLowerCase().includes(searchTerm));
+  const results = ARAMA_LISTESI.filter((item) => aramaSadelestir(item.title).includes(searchTerm));
 
   // Sonuçları göster
   if (results.length > 0 && searchTerm !== "") {
