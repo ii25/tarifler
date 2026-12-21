@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tarifler</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="icon" href="../images/favicon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="../images/icon-180.png" />
+  <link rel="manifest" href="../manifest.json" />  </head>
+
+  <body>
+    <!-- FULL WIDTH HEADER -->
+    <header class="header">
+      <div class="container header-inner">
+        <div class="header-left">
+          <!-- Logo -->
+          <div
+            class="logo"
+            onclick="window.location.href = '../index.html'"
+            style="cursor: pointer"
+          >
+            <img src="../images/icon-logo.svg" class="logo-icon" />
+            <span class="logo-text">tarifler</span>
+          </div>
+          <!-- Logo. -->
+        </div>
+        <!-- Tarif Başlığı -->
+        <!-- Tek blok: başlığın altında açıklama istiyorsanız <p> satırı kalsın, istemiyorsanız o satırı silin (ya da yorum içine alın).
+           Başka bir değişiklik gerekmez: tek satırlı / iki satırlı görünümü stil kendisi ayarlar. -->
+        <div class="recipe-title">
+          <div class="recipe-title-line">
+            <span></span>
+            <h1>TAVUK ÇORBASI</h1>
+            <span></span>
+          </div>
+        </div>
+        <!-- Tarif Başlığı. -->
+        <div class="header-right">
+          <!-- Arama Kutusu -->
+          <div class="search-container">
+            <input
+              type="text"
+              id="searchInput"
+              class="mainLoginInput"
+              placeholder="&#61442;"
+              oninput="search()"
+            />
+            <div id="results" class="results-dropdown"></div>
+          </div>
+          <!-- Arama Kutusu. -->
+        </div>
+      </div>
+    </header>
+    <!-- FULL WIDTH HEADER. -->
+    <!-- Görsel yüksekliği: style.css içindeki --gorsel-yukseklik. Sadece bu sayfa için: <div class="recipe-image" style="--gorsel-yukseklik: 260px"> -->
+    <div class="recipe-image">
+      <img src="../images/tavuk-corbasi.png" alt="Tavuk Çorbası" />
+    </div>
+    <!-- İçerik -->
+    <div class="container">
+      <!-- Malzemeler Kartı -->
+      <div class="card">
+        <div class="card-header">
+          <div class="icon-text-mal">
+            <img src="../images/icon-mal.svg" class="icon-mal" />
+            <span class="text-mal">Malzemeler</span>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="malzeme-tablosu">
+            <tbody id="malzemeBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Malzemeler Kartı -->
+      <!-- Tarif Kartı -->
+      <div class="card">
+        <div class="card-header">
+          <div class="icon-text-haz">
+            <img src="../images/icon-haz.svg" alt="" class="icon-haz" />
+            <span class="text-haz">Hazırlanışı</span>
+          </div>
+        </div>
+        <div class="table-container">
+          <!-- Hazırlanışı -->
+          <section class="recipe">
+            <div class="genel-bakis">
+              <h3>Genel Bakış</h3>
+              <p>
+                Bu çorbada lezzet, kemikli tavuğun soğuk suda yavaşça ısıtılıp
+                kaynamadan demlenmesiyle çıkarılır; yavaş ısınma proteinleri ve
+                aromayı suya bırakır, kaynamayan sıcaklık ise suyu berrak tutar
+                ve eti kurutmaz. Dayanıklı aroma sebzeleri baştan suya girer,
+                hassas olan havuç, limon ve maydanoz sonraya bırakılır ki
+                vitaminlerin büyük kısmı çorbada kalsın.
+              </p>
+            </div>
+            <ol class="steps">
+              <li>
+                <div class="step-content">
+                  <strong>Ön Hazırlık</strong>
+                  <ul>
+                    <li>
+                      5 litrelik kalın tabanlı, kapaklı bir kazan, ince bir
+                      süzgeç, kevgir, köpük almak için kepçe, terazi, termometre
+                      ve zamanlayıcıyı hazır edin; kalın tabanlı kazan ısıyı
+                      dengeli verir ve dipte yanmayı önler.
+                    </li>
+                    <li>
+                      Tavuk parçalarını soğuk suyla çalkalayıp süzün; fazla sarı
+                      yağ topaklarını kesin, derileri bırakın, çünkü yağ ve deri
+                      suya tat verir.
+                    </li>
+                    <li>
+                      Soğanı kabuğunu soyup ikiye bölün, kereviz sapını iri
+                      parçalara ayırın, sarımsakları bütün halde hafifçe ezin;
+                      bu sebzeler sonradan ayıklanacağı için ince doğramaya
+                      gerek yoktur.
+                    </li>
+                    <li>
+                      Havucu küçük küpler halinde doğrayıp ayrı bir kapta
+                      bekletin; maydanozu servis anına kadar bütün tutun, limonu
+                      sıkmayın, bunlar en son aşamaya aittir.
+                    </li>
+                    <li>Tüm malzemeleri tartıp ayrı kaplara koyun.</li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Haşlama ve Köpük Alma</strong>
+                  <ul>
+                    <li>
+                      Tavuğu kazana yerleştirip soğuk suyu ekleyin ve orta ateşe
+                      koyun; soğuk suyla başlamak, etin proteinlerinin ve
+                      aromasının suya yavaş yavaş geçmesini sağlar.
+                    </li>
+                    <li>
+                      Su ısınırken yüzeyde biriken kirli köpüğü kepçeyle alın;
+                      bu köpük çözünmüş protein ve kan artıklarıdır, alınmazsa
+                      çorba bulanık ve ağır kokulu olur.
+                      <span class="puf"
+                        >Köpük almayı su kaynamaya başlamadan bitirmeye çalışın;
+                        kaynama köpüğü suyla karıştırıp bulanıklık yapar.</span
+                      >
+                    </li>
+                    <li>
+                      Köpük kesilince ateşi kısın; soğan, kereviz, sarımsak,
+                      tane karabiber ve tuzun yarısını ekleyin.
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Demleme</strong>
+                  <ul>
+                    <li>
+                      Kapağı aralık bırakın ve suyun yüzeyinin hafifçe
+                      titreyeceği, 90-95 °C aralığında bir sıcaklıkta pişirin;
+                      termometreyle kontrol edin.
+                      <span class="puf"
+                        >Sıcaklık 100 °C'ye çıkarsa ateşi hemen kısın; sert
+                        kaynama yağı suya karıştırır, çorbayı bulandırır ve eti
+                        lifli, kuru hale getirir.</span
+                      >
+                    </li>
+                    <li>
+                      Yaklaşık 50-60 dakika demleyin; parçalar kemikten rahatça
+                      ayrılır hale gelince tamamdır. Daha uzun pişirmek lezzeti
+                      artırmaz, eti kuru bırakır.
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Süzme ve Ayırma</strong>
+                  <ul>
+                    <li>
+                      Tavuğu kevgirle çıkarın, suyu ince süzgeçten başka bir
+                      kaba süzün ve ayıklanan aroma sebzelerini atın; tatlarını
+                      suya vermişlerdir.
+                    </li>
+                    <li>
+                      Tavuk soğuyunca derilerini ve kemiklerini ayırın, etleri
+                      el ile didikleyin; sıcakken didiklemek daha kolaydır ama
+                      ellerinizi yakmamaya dikkat edin.
+                    </li>
+                    <li>
+                      Çorbanın yüzeyindeki fazla yağı kaşıkla alın, biraz yağ
+                      bırakın ki tat tam olsun.
+                      <span class="puf"
+                        >Zamanınız varsa suyu soğutup buzdolabında bekletin; yağ
+                        katılaşır ve tek parça halinde kolayca alınır.</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Havuç ve Şehriye</strong>
+                  <ul>
+                    <li>
+                      Küçük bir tavada tereyağını eritip şehriyeyi altın sarısı
+                      olana kadar karıştırarak kavurun; kavurma, şehriyenin
+                      yüzeyini kaplayıp çorbada lapa olmasını önler ve fındıksı
+                      bir aroma verir.
+                    </li>
+                    <li>
+                      Süzülmüş tavuk suyunu tekrar ısıtıp küçük küp havucu
+                      ekleyin ve 10-12 dakika pişirin; havuç küçük doğrandığı
+                      için kısa sürede yumuşar ve vitamin kaybı az olur.
+                    </li>
+                    <li>
+                      Kavrulmuş şehriyeyi ekleyip 6-8 dakika pişirin, son 2
+                      dakikada didiklenmiş tavuğu ve kalan tuzu ekleyin, tadıp
+                      ayarlayın.
+                      <span class="puf"
+                        >Çorbayı sürekli karıştırmayın; şehriye ilk dakikalarda
+                        bir iki kez karıştırılırsa yeter, aksi halde nişasta
+                        salıp çorbayı yapışkan hale getirir.</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Servis</strong>
+                  <ul>
+                    <li>
+                      Ocağı kapatıp çorbayı 1-2 dakika dinlendirin ve limon
+                      suyunu ekleyin; C vitamini ısıya dayanıksız olduğu için
+                      limon ocaktan alındıktan sonra eklenir.
+                    </li>
+                    <li>
+                      Maydanozu ince kıyıp tabaklara serpin ve çorbayı sıcak
+                      servis edin.
+                      <span class="puf"
+                        >İdeal yeme sıcaklığı yaklaşık 60-65 °C'dir; daha sıcak
+                        içmek boğazı tahriş edebilir.</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+            </ol>
+            <div class="bilgi-notlari">
+              <h3>Bilgi Notları</h3>
+              <div class="not-grubu">
+                <h4>Saklama</h4>
+                <ul>
+                  <li>
+                    Çorbayı pişirdikten sonra en geç 2 saat içinde soğutup
+                    kapalı kapta buzdolabına koyun; 3-4 gün içinde tüketin.
+                  </li>
+                  <li>
+                    Şehriye bekledikçe suyu çekip şişer; mümkünse çorbayı
+                    şehriyesiz saklayın ve servis öncesi şehriyeyi taze pişirin.
+                  </li>
+                  <li>
+                    Şehriyesiz çorba dondurucuda yaklaşık 3 ay saklanabilir;
+                    çözdükten sonra yeniden kaynatıp bir kez ısıtın.
+                  </li>
+                </ul>
+              </div>
+              <div class="not-grubu">
+                <h4>Besin Öğesi Korunumu</h4>
+                <ul>
+                  <li>
+                    Tavuk ve kemiklerden gelen B vitaminleri ve mineraller suya
+                    geçer; çorbanın suyunu da içtiğiniz için bu kayıp olmaz.
+                  </li>
+                  <li>
+                    Havucu son aşamada küçük küp ekleyip kısa pişirmek vitamin
+                    kaybını azaltır; havuçtaki beta-karoten pişmeyle ve biraz
+                    yağla daha iyi emilir.
+                  </li>
+                  <li>
+                    Limon ve maydanozu ocaktan alınca eklemek, ısıya duyarlı C
+                    vitamininin büyük kısmını korur.
+                  </li>
+                  <li>
+                    Uzun ve sert kaynatma hem vitamin kaybını artırır hem de
+                    lezzeti bozar; düşük ısıda demleme en iyi sonucu verir.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <!-- Hazırlanışı. -->
+          <!-- Püf noktası bilgisi: kayan alanın en sonunda yer alır (Hazırlanışı kısmının altına) -->
+          <div class="info-note">
+            <span class="puf-isareti"></span> renkli yazılar püf noktalarını
+            belirtir.
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Icerik -->
+    <!-- JavaScript -->
+    <!-- Ortak kod: ../recipe.js (satır fonksiyonları ve hesaplama) -->
+    <script src="../recipe.js"></script>
+    <script>
+      // Malzemeler
+      addMainRow(
+        "Kemikli Tavuk (kanat, but, karkas)",
+        "Çorba için en iyi sonucu kemikli ve derili parçalar verir; kanat, but ve karkas karışımı idealdir, çünkü kemik ve bağ dokusu suya jelatin ve derinlik kazandırır. Bunları bulamazsanız kemikli tavuk göğsüne yönelebilirsiniz, suyu biraz daha az dolgun olur; kemiksiz göğüs fileto ise en son çare olmalı, çünkü suyu cılız kalır. Taze, kokusuz, rengi krem-pembe ve yüzeyi yapışkan olmayan tavuğu seçin; köy tavuğu daha aromalıdır ama daha uzun pişer. Bu malzeme listenin ana malzemesidir ve diğer tüm oranlar ona göre hesaplanır.",
+      );
+      addNormalRow(
+        "Su",
+        300,
+        "Çorbanın tadını büyük ölçüde su taşıdığı için filtrelenmiş ya da içilebilir kalitede, kireci az bir su ilk tercihtir; şebeke suyu da olur, ancak klor kokusu varsa bir süre dinlendirin. Soğuk su kullanın, çünkü sıcak suyla başlamak aromanın suya geçişini bozar. Tavuğun üç katı su, yani 1 kg tavuğa 3 litre, hafif ama dolgun bir çorba verir; daha koyu istiyorsanız 2,5 katına inebilirsiniz, 3,5 katına çıkarsanız lezzet seyrelir.",
+      );
+      addNormalRow(
+        "Soğan",
+        12,
+        "Kuru soğan ilk tercihtir, tatlı ve dengeli bir arka plan verir; bulamazsanız pırasanın beyaz kısmı benzer bir tat sunar, taze soğan ise daha keskin ve kısa ömürlüdür. Sert, kabuğu kuru ve filizlenmemiş olanları seçin. Tavuğun yüzde 12'si yaklaşık bir orta boy soğana denk gelir; fazlası suyu gereğinden tatlı yapar.",
+      );
+      addNormalRow(
+        "Kereviz Sapı",
+        8,
+        "Yapraklı kereviz sapı çorbaya hafif tuzlu, bitkisel bir derinlik katar; bulamazsanız kereviz kökü biraz daha tatlı bir sonuç verir, ikisi de yoksa pırasa yeşiliyle idare edebilirsiniz. Taze, çıtır ve yaprakları canlı yeşil olan sapları seçin. Yüzde 8 tadı baskın olmadan yuvarlar; miktar artarsa acımsı bir tat çıkabilir.",
+      );
+      addNormalRow(
+        "Sarımsak",
+        3,
+        "Taze diş sarımsak ilk sıradadır; toz sarımsak son çare olarak çok daha az miktarda kullanılır ve aroması daha düz kalır. Dişleri sert, kabuğu kuru ve filizsiz olanları seçin. Yüzde 3, yani 1 kg tavukta yaklaşık 3-4 diş, çorbada sarımsak kokusu öne çıkmadan arkadan destek verir.",
+      );
+      addNormalRow(
+        "Karabiber (tane)",
+        0.4,
+        "Tane karabiber, çekilmişe göre suyu bulandırmadan ve acılaştırmadan aroma verdiği için ilk tercihtir; yalnızca tane bulamazsanız servis anında az miktarda çekilmiş karabiber kullanın. Taneleri iri, ağır ve kokusu belirgin olanlardan seçin. Yüzde 0,4 yaklaşık 10-12 taneye denk gelir ve boğazı yakmadan hafif bir sıcaklık hissi bırakır.",
+      );
+      addNormalRow(
+        "Tuz",
+        2.5,
+        "İri deniz tuzu ya da sofra tuzu arasında belirgin bir fark yoktur, ikisi de uygundur; önemli olan tuzu kademeli eklemektir. Yüzde 2,5 tuz, toplam sudaki oranı yaklaşık yüzde 0,8 yapar, yani hafif tuzlu bir çorba elde edersiniz; hasta biri için de uygun bir düzeydir. Miktarın yarısı başta, kalanı tadarak sonda eklenir.",
+      );
+      addNormalRow(
+        "Havuç",
+        15,
+        "Taze, sert ve parlak turuncu havuç ilk tercihtir; bulamazsanız küçük küp doğranmış kabak ya da kereviz kökü benzer bir tatlılık verir. Yüzeyi pürüzsüz ve çatlaksız olanları seçin. Yüzde 15 çorbaya hem renk hem hafif tatlılık verir ve şehriyeyle dengeli bir oran oluşturur.",
+      );
+      addNormalRow(
+        "Tel Şehriye",
+        10,
+        "Klasik tel şehriye ilk sıradadır, ince yapısı çorba içinde hızlı pişer; arpa şehriye daha dolgun bir doku verir, pirinç ise daha hafif bir alternatiftir ama pişme süresi belirgin biçimde uzar. Kırık ve toz oranı az, tanelerinin rengi homojen olanları seçin. Yüzde 10, çorbayı bulamaç yapmadan doyurucu kılar; fazlası çorbanın suyunu çeker.",
+      );
+      addNormalRow(
+        "Tereyağı",
+        2,
+        "Şehriyenin kavrulması için tereyağı en güzel aromayı verir; bulamazsanız ayçiçek ya da hafif bir sıvı yağ ikinci sıradadır. Katkısız, tuzsuz tereyağı seçin. Yüzde 2 şehriyeyi yağlayıp kavurmaya yeter ve çorbayı yağlı yapmaz.",
+      );
+      addNormalRow(
+        "Limon Suyu",
+        6,
+        "Taze sıkılmış limon suyu ilk tercihtir; hazır limon suyu aromayı zayıflatır, bunu da bulamazsanız çok az elma sirkesi asidik dokunuşu sağlar. Ağır, ince kabuklu ve sulu limon seçin. Yüzde 6 yaklaşık 1,5-2 limona denk gelir ve çorbayı ekşitmeden canlandırır.",
+      );
+      addNormalRow(
+        "Maydanoz",
+        2,
+        "Taze düzyaprak maydanoz ilk tercihtir, kokusu temiz ve belirgindir; kuru maydanoz aroması çok zayıf kaldığı için son çaredir. Yaprakları canlı yeşil ve sapları dik olanları seçin. Yüzde 2 servis için yeterli bir miktardır, fazlası çorbanın tadını bastırır.",
+      ); // Malzemeler.
+    </script>
+    <script src="../script.js" defer></script>
+    <!-- JavaScript. -->
+  </body>
+</html>
