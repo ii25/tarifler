@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tarifler</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="icon" href="../images/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="../images/icon-180.png" />
+    <link rel="manifest" href="../manifest.json" />
+  </head>
+
+  <body>
+    <!-- FULL WIDTH HEADER -->
+    <header class="header">
+      <div class="container header-inner">
+        <div class="header-left">
+          <!-- Logo -->
+          <div
+            class="logo"
+            onclick="window.location.href = '../index.html'"
+            style="cursor: pointer"
+          >
+            <img src="../images/icon-logo.svg" class="logo-icon" />
+            <span class="logo-text">tarifler</span>
+          </div>
+          <!-- Logo. -->
+        </div>
+        <!-- Tarif Başlığı -->
+        <!-- Tek blok: başlığın altında açıklama istiyorsanız <p> satırı kalsın, istemiyorsanız o satırı silin (ya da yorum içine alın).
+           Başka bir değişiklik gerekmez: tek satırlı / iki satırlı görünümü stil kendisi ayarlar. -->
+        <div class="recipe-title">
+          <div class="recipe-title-line">
+            <span></span>
+            <h1>SOSİS</h1>
+            <span></span>
+          </div>
+          <p class="recipe-title-sub-text">FRANKFURTER TARZI</p>
+        </div>
+        <!-- Tarif Başlığı. -->
+        <div class="header-right">
+          <!-- Arama Kutusu -->
+          <div class="search-container">
+            <input
+              type="text"
+              id="searchInput"
+              class="mainLoginInput"
+              placeholder="&#61442;"
+              oninput="search()"
+            />
+            <div id="results" class="results-dropdown"></div>
+          </div>
+          <!-- Arama Kutusu. -->
+        </div>
+      </div>
+    </header>
+    <!-- FULL WIDTH HEADER. -->
+    <!-- Görsel yüksekliği: style.css içindeki --gorsel-yukseklik. Sadece bu sayfa için: <div class="recipe-image" style="--gorsel-yukseklik: 260px"> -->
+    <div class="recipe-image">
+      <img src="../images/sosis.png" alt="Sosis" />
+    </div>
+    <!-- İçerik -->
+    <div class="container">
+      <!-- Malzemeler Kartı -->
+      <div class="card">
+        <div class="card-header">
+          <div class="icon-text-mal">
+            <img src="../images/icon-mal.svg" class="icon-mal" />
+            <span class="text-mal">Malzemeler</span>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="malzeme-tablosu">
+            <tbody id="malzemeBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Malzemeler Kartı -->
+      <!-- Tarif Kartı -->
+      <div class="card">
+        <div class="card-header">
+          <div class="icon-text-haz">
+            <img src="../images/icon-haz.svg" alt="" class="icon-haz" />
+            <span class="text-haz">Hazırlanışı</span>
+          </div>
+        </div>
+        <div class="table-container">
+          <!-- Hazırlanışı -->
+          <section class="recipe">
+            <div class="genel-bakis">
+              <h3>Genel Bakış</h3>
+              <p>
+                İyi bir sosisin sırrı, et, su ve yağın pürüzsüz ve bağlı bir
+                hamura (emülsiyon) dönüşmesidir. Bunun anahtarı her aşamada
+                soğukta çalışmaktır.
+              </p>
+            </div>
+            <ol class="steps">
+              <li>
+                <div class="step-content">
+                  <strong>Ön Hazırlık</strong>
+                  <ul>
+                    <li>
+                      Terazi, termometre, zamanlayıcı, rondo, geniş tencere,
+                      buzlu su kabı ve huni takılmış sıkma torbası hazırlayın.
+                    </li>
+                    <li>
+                      Tuzu, nişastayı ve baharatları ayrı ayrı tartın, böylece
+                      et ısınırken beklemezsiniz.
+                    </li>
+                    <li>
+                      Bağırsağı tuzundan yıkayın, içinden su geçirin ve ılık
+                      suda en az 30 dakika bekleterek esnetin.
+                    </li>
+                    <li>
+                      <span class="puf"
+                        >Kıymayı ve küçük doğranmış yağı ayrı ayrı yayıp 20-30
+                        dakika dondurucuda tutun; kenarları sertleşmeli, tamamen
+                        donmamalıdır.</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Eti tuzla işleyin</strong>
+                  <ul>
+                    <li>
+                      Küçük rondoyu zorlamamak için malzemeleri eşit partilere
+                      bölün.
+                    </li>
+                    <li>
+                      Eti tuzla birlikte yapışkan bir hal alana kadar çekin; bu
+                      yapışkanlık, proteinlerin çözülmeye başladığını gösterir.
+                    </li>
+                    <li>
+                      Buzlu suyun yarısını azar azar ekleyip çekmeye devam edin.
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Emülsiyonu kurun</strong>
+                  <ul>
+                    <li>
+                      Yağı, baharatları, sarımsağı, nişastayı ve kalan suyu
+                      ekleyin.
+                    </li>
+                    <li>
+                      Hamur açık renkli, pürüzsüz ve parlak olana kadar
+                      aralıklarla çekin.
+                    </li>
+                    <li>
+                      <span class="puf"
+                        >Hamurun sıcaklığı 12 °C'yi geçmemelidir; yaklaşırsa
+                        kabı 15 dakika dondurucuya alın, aksi halde yağ
+                        ayrışır.</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Tadını kontrol edin</strong>
+                  <ul>
+                    <li>
+                      Bir tatlı kaşığı hamuru küçük bir köfte yapıp tamamen
+                      pişirin ve tadın; kılıfa doldurduktan sonra ayar
+                      yapamazsınız.
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Kılıfa doldurun</strong>
+                  <ul>
+                    <li>
+                      Hamuru hava boşluğu bırakmadan torbaya koyun ve kılıfı
+                      huniye geçirin.
+                    </li>
+                    <li>
+                      Çok sıkmadan doldurun, çünkü boğumlarken ve pişerken
+                      içerideki hacim sıkışır.
+                    </li>
+                    <li>12-15 cm aralıklarla çevirerek boğumlayın.</li>
+                    <li>
+                      <span class="puf"
+                        >Gördüğünüz hava kabarcıklarını temiz bir iğneyle delin;
+                        böylece pişerken patlama riski azalır.</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Düşük ısıda pişirin</strong>
+                  <ul>
+                    <li>Suyu 75-80 °C'ye getirip sosisleri bırakın.</li>
+                    <li>
+                      Merkez sıcaklığı 72 °C olana kadar, yaklaşık 20-30 dakika
+                      pişirin; güvenlik için süreye değil termometreye bakın.
+                    </li>
+                    <li>
+                      <span class="puf"
+                        >Suyu kaynatmayın; yüksek ısı kılıfı patlatır ve yağı
+                        dışarı salar.</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Hızla soğutun</strong>
+                  <ul>
+                    <li>
+                      Sosisleri hemen buzlu suya alın ve iyice soğuyana kadar
+                      bekletin; bu, bakterilerin çoğalabileceği ılık aralıktan
+                      hızlı geçmeyi sağlar.
+                    </li>
+                    <li>Kurulayıp buzdolabına kaldırın.</li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Servis</strong>
+                  <ul>
+                    <li>
+                      Sosisleri sıcak suda veya az yağlı tavada orta ısıda
+                      ısıtın; koyu kızartmadan hafif renk vermek yeterlidir.
+                    </li>
+                  </ul>
+                </div>
+              </li>
+            </ol>
+            <div class="bilgi-notlari">
+              <h3>Bilgi Notları</h3>
+              <div class="not-grubu">
+                <h4>Saklama</h4>
+                <ul>
+                  <li>
+                    Kapalı kapta, 4 °C veya altında en fazla 3 gün saklayın;
+                    nitrit içermediği için daha uzun bekletmeyin.
+                  </li>
+                  <li>
+                    Daha uzun süre için porsiyonlayıp dondurun ve 1-2 ay içinde
+                    tüketin. Buzdolabında çözdürün.
+                  </li>
+                </ul>
+              </div>
+              <div class="not-grubu">
+                <h4>Besin Öğesi Korunumu</h4>
+                <ul>
+                  <li>
+                    Kılıf içinde ve kaynatmadan pişirmek, suda çözünen B
+                    vitaminlerinin kaybını azaltır.
+                  </li>
+                  <li>
+                    Servisten önce uzun süre haşlamak veya yüksek ateşte
+                    kızartmak yerine yalnızca ısıtmak, besin değerini daha iyi
+                    korur.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <!-- Hazırlanışı. -->
+          <!-- Püf noktası bilgisi: kayan alanın en sonunda yer alır (Hazırlanışı kısmının altına) -->
+          <div class="info-note">
+            <span class="puf-isareti"></span> renkli yazılar püf noktalarını
+            belirtir.
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Icerik -->
+    <!-- JavaScript -->
+    <!-- Ortak kod: ../recipe.js (satır fonksiyonları ve hesaplama) -->
+    <script src="../recipe.js"></script>
+    <script>
+      // Malzemeler
+      addMainRow(
+        "Dana eti",
+        "Dana but (nuar, yumurta) ilk tercihtir, ardından kol gelir. Az sinirli, taze ve koyu pembe renkli bir parça seçip kasaptan sinirlerini temizlemesini ve iki kez çekmesini isteyin. Tarifin ana malzemesidir ve diğer yüzdeler bu etin ağırlığına göre hesaplanır.",
+      );
+      addNormalRow(
+        "Dana yağı",
+        30,
+        "Sert ve beyaz yapısıyla dana böbrek yağı çevresinden alınan taze yağ da kullanılabilir, ancak daha dengeli bir doku için öncelik döş veya sırt yağındadır. Kötü kokmayan, sararmamış yağ alın. Bu oran sosise sululuk ve yumuşaklık verir; belirgin biçimde azaltılırsa doku kurur.",
+      );
+      addNormalRow(
+        "Buzlu su",
+        28,
+        "İçme suyundan yapılmış buzu dövüp soğuk suyla karıştırın; yalnız buz gibi su ikinci seçenektir. Buz, işlem sırasında ısınmayı önleyerek yağ ile suyun ayrışmasını engeller. Bu miktar, sosisin sulu kalmasını sağlarken hamurun tutabileceği düzeydedir.",
+      );
+      addNormalRow(
+        "Tuz",
+        2.6,
+        "İnce ve katkısız kaya tuzu veya deniz tuzu uygundur. Tuz yalnızca lezzet vermez, etteki proteinleri çözerek suyun ve yağın tutunmasını sağlar. Et, yağ ve su birlikte düşünüldüğünde yaklaşık yüzde 1,6 tuzluluk verir.",
+      );
+      addNormalRow(
+        "Patates nişastası",
+        3,
+        "Pürüzsüz bir bağlanma için patates nişastası öne çıkar; bulunamazsa mısır nişastası iş görür. Saf ve kuru olmasına dikkat edin. Az miktarı suyu tutmaya yardım eder, fazlası unlu bir tat bırakır.",
+      );
+      addNormalRow(
+        "Tatlı toz biber",
+        0.8,
+        "Güvenilir bir üreticiden alınmış, canlı kırmızı ve yağsız toz biber seçin. Nitrit kullanılmadığı için grimsi kalacak rengi bir miktar ısıtır. Daha fazlası sosisin tadını baskılar.",
+      );
+      addNormalRow(
+        "Sarımsak",
+        0.5,
+        "Taze diş sarımsağı ezerek kullanmak en canlı aromayı verir; sarımsak tozu kullanacaksanız bu miktarın yaklaşık üçte biri yeterlidir. Filizlenmemiş, sıkı başlar seçin. Oran, arka planda hissedilecek kadardır.",
+      );
+      addNormalRow(
+        "Karabiber",
+        0.3,
+        "Kullanmadan hemen önce çekilen tane karabiber, hazır öğütülmüşe göre çok daha aromatiktir. Bu oran hafif bir keskinlik verir.",
+      );
+      addNormalRow(
+        "Kişniş",
+        0.2,
+        "Tohum halinde alıp kuru tavada kısaca ısıttıktan sonra öğütün; hazır toz kişniş de olur. Narenciyeyi andıran aromasının öne çıkmaması için az tutulur.",
+      );
+      addNormalRow(
+        "Muskat",
+        0.1,
+        "Bütün cevizi rendelemek toz muskata üstün gelir. Sosise tipik aromasını verir, fazlası acılık yapar.",
+      );
+      addNormalRow(
+        "Sosis kılıfı",
+        0,
+        "Doğal koyun bağırsağı (22-24 mm) en iyi ısırma hissini verir; yenebilir kolajen kılıf daha kolay kullanılır. Tuzlanmış bağırsağı kokusuz ve deliksiz olanlardan seçin. Gereken uzunluk kılıfın çapına göre değiştiğinden yüzde verilmez; 500 g et için yaklaşık 3 metre hazırlamak yeterli pay bırakır.",
+      );
+      // Malzemeler.
+    </script>
+    <script src="../script.js" defer></script>
+    <!-- JavaScript. -->
+  </body>
+</html>
