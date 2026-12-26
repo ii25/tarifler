@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarifler</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="icon" href="../images/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+</head>
+
+<body>
+  <!-- FULL WIDTH HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="header-left">
+
+        <!-- Logo -->
+        <div class="logo" onclick="window.location.href='../index.html';" style="cursor:pointer;">
+          <img src="../images/icon-logo.svg" class="logo-icon">
+          <span class="logo-text">tarifler</span>
+        </div>
+        <!-- Logo. -->
+      </div>
+      <!-- Tarif Başlığı -->
+      <!-- Tek blok: başlığın altında açıklama istiyorsanız <p> satırı kalsın, istemiyorsanız o satırı silin (ya da yorum içine alın).
+           Başka bir değişiklik gerekmez: tek satırlı / iki satırlı görünümü stil kendisi ayarlar. -->
+      <div class="recipe-title">
+        <div class="recipe-title-line">
+          <span></span>
+          <h1>KIYMALI KOL BÖREĞİ</h1>
+          <span></span>
+        </div>
+      </div>
+      <!-- Tarif Başlığı. -->
+      <div class="header-right">
+        <!-- Arama Kutusu -->
+        <div class="search-container"><input type="text" id="searchInput" class="mainLoginInput" placeholder="&#61442;"
+            oninput="search()" />
+          <div id="results" class="results-dropdown"></div>
+        </div>
+        <!-- Arama Kutusu. -->
+      </div>
+    </div>
+  </header>
+  <!-- FULL WIDTH HEADER. -->
+  <!-- Görsel yüksekliği: style.css içindeki --gorsel-yukseklik. Sadece bu sayfa için: <div class="recipe-image" style="--gorsel-yukseklik: 260px"> -->
+  <div class="recipe-image"><img src="../images/kiymali-kol-boregi.png" alt="Kıymalı Kol Böreği"></div>
+  <!-- İçerik -->
+  <div class="container">
+    <!-- Malzemeler Kartı -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-text-mal">
+          <img src="../images/icon-mal.svg" class="icon-mal">
+          <span class="text-mal">Malzemeler</span>
+        </div>
+      </div>
+      <div class="table-container">
+        <table class="malzeme-tablosu">
+          <tbody id="malzemeBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Malzemeler Kartı -->
+    <!-- Tarif Kartı -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-text-haz">
+          <img src="../images/icon-haz.svg" alt="" class="icon-haz">
+          <span class="text-haz">Hazırlanışı</span>
+        </div>
+      </div>
+      <div class="table-container">
+    <!-- Hazırlanışı -->
+<section class="recipe">
+  <div class="genel-bakis">
+    <h3>Genel Bakış</h3>
+    <p>Elde açılan yufkayla hazırlanan kıymalı kol böreği çiğ olarak dondurulur ve çözdürülmeden pişirilir.</p>
+  </div>
+  <ol class="steps">
+    <li><div class="step-content"><strong>Ön Hazırlık</strong><ul><li>Yoğurma kabı, tezgâh, oklava, tava, fırça, tepsi, pişirme kâğıdı, terazi, gıda termometresi ve poşet hazırlayın.</li><li>Soğanı doğrayın, maydanozu kurulayıp kıyın, tereyağını eritip katlama zeytinyağıyla karıştırın.</li></ul></div></li>
+    <li><div class="step-content"><strong>Hamuru yoğurma</strong><ul><li>Un ve tuzu karıştırın; hamur yağı, sirke ve suyu ekleyin.</li><li>Gluten gelişsin diye 8-10 dakika, pürüzsüz ve esnek olana kadar yoğurun.</li><li><span class="puf">Suyun son kısmını damla damla ekleyin.</span></li></ul></div></li>
+    <li><div class="step-content"><strong>Dinlendirme</strong><ul><li>Hamuru 6 bezeye ayırın (500 g un için), yağlayıp üzerini kapatarak 45 dakika dinlendirin; gevşeyen gluten incelmeyi kolaylaştırır.</li></ul></div></li>
+    <li><div class="step-content"><strong>İçi hazırlama</strong><ul><li>Kıymayı suyunu çekene ve rengi tamamen dönene kadar kavurun.</li><li>Soğanı kısa süre pişirip tuz ve karabiberi ekleyin.</li><li>İçi tepside buharı çıkana kadar bekletip buzdolabında soğutun, sonra maydanozu karıştırın; sıcak iç hamuru yumuşatır.</li></ul></div></li>
+    <li><div class="step-content"><strong>Yufka açma ve sarma</strong><ul><li>Her bezeyi nişastayla yaklaşık 50-60 cm çapında, ince açın.</li><li>Yağ karışımını sürün, ikiye kesin, geniş kenara içi koyup gevşekçe sarın ve gül biçiminde kıvırın.</li><li><span class="puf">Beze direnip geri toplanıyorsa 10 dakika daha dinlendirip diğerine geçin.</span></li></ul></div></li>
+    <li><div class="step-content"><strong>Dondurma</strong><ul><li>Börekleri yağlayın, kâğıtlı tepside aralıklı dizip sertleşene kadar dondurun.</li><li>Havasını alarak poşetleyin ve tarih yazın.</li></ul></div></li>
+    <li><div class="step-content"><strong>Pişirme</strong><ul><li>Fırını 190 °C alt-üst ayarda ısıtın.</li><li>Donmuş börekleri dizin, sütle açtığınız sarıyı sürüp susam serpin.</li><li>Yaklaşık 40-50 dakika, kızarana ve ortası en az 75 °C olana kadar pişirin.</li><li><span class="puf">Üstü erken kızarırsa gevşekçe pişirme kâğıdı örtün.</span></li></ul></div></li>
+    <li><div class="step-content"><strong>Servis</strong><ul><li>Tel ızgarada 10 dakika dinlendirip sıcak servis edin.</li></ul></div></li>
+  </ol>
+  <div class="bilgi-notlari">
+    <h3>Bilgi Notları</h3>
+    <div class="not-grubu">
+      <h4>Saklama</h4>
+      <ul>
+        <li>-18 °C’de tercihen 1-2 ay içinde tüketin.</li>
+        <li>Çözülen böreği yeniden dondurmayın.</li>
+      </ul>
+    </div>
+    <div class="not-grubu">
+      <h4>Besin Öğesi Korunumu</h4>
+      <ul>
+        <li>Soğanı kısa pişirmek ve maydanozu sonradan eklemek ısıya duyarlı vitaminleri daha iyi korur.</li>
+        <li>Çözdürmeden pişirmek çözünme suyu kaybını ve bakteri riskini sınırlar.</li>
+      </ul>
+    </div>
+  </div>
+</section>    <!-- Hazırlanışı. -->    
+        <!-- Püf noktası bilgisi: kayan alanın en sonunda yer alır (Hazırlanışı kısmının altına) -->
+        <div class="info-note"><span class="puf-isareti"></span> renkli yazılar püf noktalarını belirtir.</div>
+      </div>
+    </div>
+  </div>
+  <!-- Icerik -->
+  <!-- JavaScript -->
+  <!-- Ortak kod: ../recipe.js (satır fonksiyonları ve hesaplama) -->
+  <script src="../recipe.js"></script>
+  <script>
+    // Malzemeler
+addMainRow("Un", "Protein oranı %11-12 civarındaki böreklik buğday unu hamuru yırtılmadan inceltmenizi sağlar; ona ulaşamazsanız genel amaçlı un da kullanılabilir. Taze, topaksız ve rutubet kokmayan un seçin. Diğer bütün oranlar un ağırlığına göredir; örneğin 500 g unda %90 kıyma 450 g eder.");
+addCustomRow("Su", "Unun su kaldırma gücü markaya ve hasada göre değiştiği için miktarı deneyerek belirlenir. İçme suyunu ılık kullanmak yoğurmayı kolaylaştırır. Un ağırlığının %50'siyle başlayıp azar azar ekleyin; çoğu unda %55 dolayında, kulak memesinden biraz yumuşak ve ele hafif yapışan bir hamur elde edilir.");
+addNormalRow("Hamur tuzu", 1.8, "İnce deniz tuzu veya katkısız kaya tuzu hamurda kolay çözünür. Bu oran lezzet verirken gluten ağını da güçlendirir.");
+addNormalRow("Hamur yağı", 4, "Hafif aromalı naturel sızma zeytinyağı öne çıkar, ayçiçek yağı da olur. Az miktarda yağ hamurun esnemesini ve incelmesini kolaylaştırır.");
+addNormalRow("Sirke", 1.5, "Doğal fermente üzüm veya elma sirkesi uygundur, limon suyu da kullanılabilir. Hamurun daha rahat açılmasına yardım eder; fazlası tadını belli eder.");
+addNormalRow("Dana kıyma", 90, "Döş ve kol karışımından taze çekilmiş kıyma lezzet bakımından en iyisidir, hazır paketlenmiş taze kıyma da iş görür. Yaklaşık %15-20 yağlı olsun. Bu oran ev hamuruna dolgun bir iç verir.");
+addNormalRow("Kuru soğan", 45, "Tatlılığıyla sarı soğan ilk sırada gelir, beyaz soğan da uygundur. Sert ve filizsiz olsun. Kıymanın yarısı kadarı içi sulu tutar.");
+addNormalRow("Maydanoz", 7, "Aroması güçlü düz yapraklı türü, yoksa kıvırcığı alın. Canlı yapraklı olanı seçip iyice kurulayın. Az miktarı etin tadını bastırmadan tazelik katar.");
+addNormalRow("İç tuzu", 1.4, "İnce öğütülmüş deniz veya kaya tuzu içe eşit dağılır. Oran kıyma ve soğan miktarına göre ayarlanmıştır.");
+addNormalRow("Karabiber", 0.5, "Tanesinden taze çekilmişi hazır öğütülmüşten daha kokuludur. Bu kadarı etin aromasını destekler.");
+addNormalRow("Tereyağı", 15, "Katlar arasında aroma için sade yağ ya da köy tereyağı birinci sıradadır, kaliteli paket tereyağı da kullanılır. Kızarmayı ve gevrekliği artırır.");
+addNormalRow("Katlama zeytinyağı", 15, "Naturel sızma ya da daha ekonomik olarak ayçiçek yağı seçilebilir. Tereyağıyla toplam %30 yağ, ince katların ayrı kalmasını sağlar.");
+addCustomRow("Buğday nişastası", "Açarken serpmek için buğday nişastası en iyi sonucu verir, mısır nişastası veya un da olur. Kuru ve kokusuz olsun. Yapışmayı önleyecek kadar az kullanın.");
+addNormalRow("Yumurta sarısı", 4, "Gezen tavuk yumurtası güzel renk verir, herhangi bir taze yumurta da yeterlidir. Kabuğu sağlam olsun. Yüzeye yetecek miktardır.");
+addNormalRow("Süt", 3, "Pastörize tam yağlı süt tercih edilir, yarım yağlı da olur. Sarıyı inceltip donmuş yüzeye kolay sürülmesini sağlar.");
+addCustomRow("Susam veya çörek otu", "Acılaşmamış, taze kokulu olanı seçin. İsteğinize göre serpin; koku ve çıtırlık katar.");
+    // Malzemeler.
+  </script>
+  <script src="../script.js" defer></script>
+  <!-- JavaScript. -->
+</body>
+
+</html>

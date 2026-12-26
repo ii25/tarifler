@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tarifler</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="icon" href="../images/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="../images/icon-180.png" />
+    <link rel="manifest" href="../manifest.json" />
+  </head>
+
+  <body>
+    <!-- FULL WIDTH HEADER -->
+    <header class="header">
+      <div class="container header-inner">
+        <div class="header-left">
+          <!-- Logo -->
+          <div
+            class="logo"
+            onclick="window.location.href = '../index.html'"
+            style="cursor: pointer"
+          >
+            <img src="../images/icon-logo.svg" class="logo-icon" />
+            <span class="logo-text">tarifler</span>
+          </div>
+          <!-- Logo. -->
+        </div>
+        <!-- Tarif Başlığı -->
+        <!-- Tek blok: başlığın altında açıklama istiyorsanız <p> satırı kalsın, istemiyorsanız o satırı silin (ya da yorum içine alın).
+           Başka bir değişiklik gerekmez: tek satırlı / iki satırlı görünümü stil kendisi ayarlar. -->
+        <div class="recipe-title">
+          <div class="recipe-title-line">
+            <span></span>
+            <h1>DOMATES SOSU</h1>
+            <span></span>
+          </div>
+          <p class="recipe-title-sub-text">MAKARNA İÇİN (AL POMODORO)</p>
+        </div>
+        <!-- Tarif Başlığı. -->
+        <div class="header-right">
+          <!-- Arama Kutusu -->
+          <div class="search-container">
+            <input
+              type="text"
+              id="searchInput"
+              class="mainLoginInput"
+              placeholder="&#61442;"
+              oninput="search()"
+            />
+            <div id="results" class="results-dropdown"></div>
+          </div>
+          <!-- Arama Kutusu. -->
+        </div>
+      </div>
+    </header>
+    <!-- FULL WIDTH HEADER. -->
+    <!-- Görsel yüksekliği: style.css içindeki --gorsel-yukseklik. Sadece bu sayfa için: <div class="recipe-image" style="--gorsel-yukseklik: 260px"> -->
+    <div class="recipe-image">
+      <img src="../images/domates-sosu.png" alt="Domates Sosu" />
+    </div>
+    <!-- İçerik -->
+    <div class="container">
+      <!-- Malzemeler Kartı -->
+      <div class="card">
+        <div class="card-header">
+          <div class="icon-text-mal">
+            <img src="../images/icon-mal.svg" class="icon-mal" />
+            <span class="text-mal">Malzemeler</span>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="malzeme-tablosu">
+            <tbody id="malzemeBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Malzemeler Kartı -->
+      <!-- Tarif Kartı -->
+      <div class="card">
+        <div class="card-header">
+          <div class="icon-text-haz">
+            <img src="../images/icon-haz.svg" alt="" class="icon-haz" />
+            <span class="text-haz">Hazırlanışı</span>
+          </div>
+        </div>
+        <div class="table-container">
+          <!-- Hazırlanışı -->
+          <section class="recipe">
+            <div class="genel-bakis">
+              <h3>Genel Bakış</h3>
+              <p>
+                Sarımsak zeytinyağında yumuşatılır, domates eklenip kıvam alana
+                kadar pişirilir ve fesleğenle tamamlanır.
+              </p>
+            </div>
+            <ol class="steps">
+              <li>
+                <div class="step-content">
+                  <strong>Ön Hazırlık</strong>
+                  <ul>
+                    <li>
+                      Terazi, geniş tava, bıçak, kesme tahtası ve tahta kaşık
+                      hazırlayın.
+                    </li>
+                    <li>
+                      Domatesleri yıkayın; taze ise altlarını çizip 30 saniye
+                      kaynar suda tutun, soyup doğrayın. Sarımsağı ince
+                      dilimleyin.
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Sarımsağı yumuşatma</strong>
+                  <ul>
+                    <li>
+                      Yağı ve sarımsağı soğuk tavaya koyup kısık ateşte 1-2
+                      dakika ısıtın; böylece aroma yağa yavaşça geçer.
+                    </li>
+                    <li>
+                      <span class="puf"
+                        >Sarımsak kahverengileşirse acılaşır, rengi hafif
+                        dönünce domatesi ekleyin.</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Sosu pişirme</strong>
+                  <ul>
+                    <li>
+                      Domatesi ve tuzu ekleyin, orta-kısık ateşte kapağı açık
+                      15-20 dakika ara ara karıştırarak pişirin; fazla su
+                      buharlaşır ve tat yoğunlaşır.
+                    </li>
+                    <li>
+                      <span class="puf"
+                        >Kaşıkla tavanın dibine çektiğiniz iz hemen kapanmıyorsa
+                        kıvam hazırdır.</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Fesleğen ekleme</strong>
+                  <ul>
+                    <li>
+                      Ocağı kapatıp fesleğeni elinizle koparın; kokusu uzun
+                      pişirmede kaybolur.
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Servis</strong>
+                  <ul>
+                    <li>
+                      Diri haşlanmış spagettiyi tavaya alın, 1 dakika
+                      karıştırın, gerekirse haşlama suyu ekleyin.
+                      <span class="puf"
+                        >Sosla servis edeceğiniz makarnaya ayrıca tereyağı
+                        eklemeniz gerekmez.</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+            </ol>
+            <div class="bilgi-notlari">
+              <h3>Bilgi Notları</h3>
+              <div class="not-grubu">
+                <h4>Saklama</h4>
+                <ul>
+                  <li>
+                    Sosu soğutup kapalı kapta buzdolabında 3-4 gün, dondurucuda
+                    3 ay kadar saklayın.
+                  </li>
+                </ul>
+              </div>
+              <div class="not-grubu">
+                <h4>Besin Öğesi Korunumu</h4>
+                <ul>
+                  <li>
+                    Pişirme süresini gereksiz uzatmayın, C vitamini ısıyla
+                    azalır.
+                  </li>
+                  <li>
+                    Domatesteki likopen pişirme ve yağ sayesinde daha iyi
+                    emilir.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <!-- Hazırlanışı. -->
+          <!-- Püf noktası bilgisi: kayan alanın en sonunda yer alır (Hazırlanışı kısmının altına) -->
+          <div class="info-note">
+            <span class="puf-isareti"></span> renkli yazılar püf noktalarını
+            belirtir.
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Icerik -->
+    <!-- JavaScript -->
+    <!-- Ortak kod: ../recipe.js (satır fonksiyonları ve hesaplama) -->
+    <script src="../recipe.js"></script>
+    <script>
+      // Malzemeler
+      addMainRow(
+        "Domates",
+        "Yazın iyice olgunlaşmış salkım veya Ayaş tipi etli domates en iyi sonucu verir; mevsim dışında bütün soyulmuş konserve domates, onun ardından domates püresi kullanılabilir. Koyu kırmızı, kokulu olanları seçin; konservede içerik listesi kısa olsun. Ana malzeme olduğu için diğer oranlar domates ağırlığına göre hesaplanır.",
+      );
+      addNormalRow(
+        "Zeytinyağı",
+        7,
+        "Soğuk sıkım natürel sızma olanı tercih edin, riviera ikinci seçenektir. Koyu şişedeki taze ürün daha aromatiktir. Bu oran sarımsağın kokusunu taşır ve sosa yuvarlak bir tat verir.",
+      );
+      addNormalRow(
+        "Sarımsak",
+        1.5,
+        "Taşköprü gibi yerli, sıkı dişli sarımsak öne çıkar, diğer taze sarımsaklar da olur. Filizlenmemiş ve yumuşamamış başları alın. Oran, domatesi bastırmadan hissedilecek düzeydedir.",
+      );
+      addNormalRow(
+        "Fesleğen",
+        1,
+        "Taze yapraklar asıl aromayı sağlar; bulunamazsa bunun yerine küçük bir tutam kuru fesleğen kullanın. Kararmamış, diri yaprak seçin. Verilen yüzde taze yaprak içindir, kurusunda yaklaşık 0,2 yeterlidir.",
+      );
+      addNormalRow(
+        "Tuz",
+        0.8,
+        "Katkısız deniz tuzu veya kaya tuzu uygundur. İnce olanı hızlı çözünür. Konserve tuzluysa 0,5 ile başlayıp tadarak artırın.",
+      );
+      // Malzemeler.
+    </script>
+    <script src="../script.js" defer></script>
+    <!-- JavaScript. -->
+  </body>
+</html>

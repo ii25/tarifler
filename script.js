@@ -62,6 +62,9 @@ const ARAMA_LISTESI = [
   { title: "Fıstık Ezmesi", url: "fistik-ezmesi.html" },
   { title: "Tavuk Çorbası", url: "tavuk-corbasi.html" },
   { title: "Sosis", url: "sosis.html" },
+  { title: "Kıymalı Kol Böreği", url: "kiymali-kol-boregi.html" },
+  { title: "Makarna", url: "makarna.html" },
+  { title: "Domates Sosu", url: "domates-sosu.html" },
 ];
 
 // Arama için metni sadeleştirir: büyük/küçük harf ve Türkçe harf farkı gözetilmez.
