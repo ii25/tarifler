@@ -35,12 +35,6 @@
   font-weight: normal;
   font-style: normal;
 }
-@font-face {
-  font-family: "MouseMemoirs-Regular";
-  src: url("fonts/MouseMemoirs-Regular.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-}
 
 /* Yazı tipi değişkenleri: bir yazı tipini değiştirmek için sadece buraya bak */
 :root {
@@ -48,8 +42,7 @@
   --font-ince: "Roboto-Light"; /* ince alt başlıklar */
   --font-kalin: "Roboto-Black"; /* logo */
   --font-dar: "RobotoCondensed-Regular"; /* başlıklar ve arama sonuçları */
-  --font-baslik:
-    "MouseMemoirs-Regular", "Impact", sans-serif; /* ana sayfa büyük başlığı */
+  --font-baslik: Georgia, "Times New Roman", serif; /* ana sayfa büyük başlığı (tırnaklı / serif); cihazda yüklü olan ilk yazı tipi kullanılır */
   --font-imza: CanelaBarkPersonal; /* imza */
   --font-ikon: "Font Awesome 6 Free", FontAwesome; /* arama ikonu */
 
@@ -76,7 +69,7 @@
   --cam-arka-koyu: #5f5f6ac7; /* tarif sayfalarındaki sonuç kutusunun rengi; son iki hane saydamlık (c7 ≈ %78). Küçültürseniz daha saydam olur ama yazı okunurluğu azalır */
   --cam-arka-acik: #ffffff8c; /* ana sayfadaki sonuç kutusunun rengi; son iki hane saydamlık (8c ≈ %55) */
   /* ANA SAYFA (index.html): masaüstü değerleri; mobil değerleri @media (max-width: 768px) :root bloğunda */
-  --hero-yazi: 5.5rem; /* "Bugün Ne Pişirelim?" yazısının boyutu */
+  --hero-yazi: 4.4rem; /* "Bugün Ne Pişirelim?" yazısının boyutu */
   --index-arama-yukseklik: 40px; /* ana sayfadaki arama kutusunun yüksekliği (masaüstü). Mobil değeri @media bloğundaki :root'ta. (Tarif sayfalarındaki header arama kutusunun yüksekliği ayrıdır: --arama-yukseklik) */
   --index-arama-yazi: 12px; /* ana sayfadaki arama kutusunun yazı boyutu ("TARİF ARA" ipucu yazısı ve yazılan metin; masaüstü). Mobil değeri @media bloğundaki :root'ta */
   --index-arama-genislik: auto; /* masaüstü: ana sayfadaki arama kutusu kendi doğal genişliğinde kalır (auto). Mobil değeri @media bloğundaki :root'ta */
@@ -88,7 +81,6 @@
   --buhar-ust: 40%; /* videonun merkezinin üstten konumu: büyüdükçe video aşağı iner */
   --banner-icerik-dikey: 20px; /* ANA SAYFA: "Bugün Ne Pişirelim?" başlığı ile arama kutusunu BİRLİKTE dikeyde kaydırır (masaüstü). Artı değer (örn. 40px) ikisini aşağı, eksi değer (örn. -40px) yukarı kaydırır; 0px şu anki konumdur. Mobil değeri @media bloğundaki :root'ta */
   --hero-arama-aralik: 119px; /* "Bugün Ne Pişirelim?" yazısının altı ile arama kutusunun üstü arasındaki BOŞLUK (masaüstü). Azaltırsanız arama kutusu yukarı çıkar. Mobil değeri @media bloğundaki :root'ta */
-  --hero-kenar: 16px; /* yazının etrafındaki beyaz kalın kenarlık (yazı küçülünce orantılı küçültülmelidir: yaklaşık yazı boyutunun dörtte biri) */
   --imza-yazi: 33px; /* header'daki "Created By" imza yazısı */
   --baslik-dikey-ayar: -0.5px; /* masaüstü iki satırlı başlık bloğunun dikey ince ayarı: üst boşluk fazlaysa eksi değer (blok yukarı çıkar), alt boşluk fazlaysa artı değer (blok aşağı iner). Ekranda yaklaşık 1px'lik adımlarla görünür; 0px tam ortalı (ölçülen) konumdur */
   --baslik-aciklama-bosluk-masaustu: 14px; /* masaüstünde (yazı kutuları kırpıldığı için) başlığın alt çizgisi ile alt açıklamanın harf üst kenarı arasındaki GÖRÜNEN boşluk */
@@ -191,10 +183,9 @@
     --banner-icerik-dikey: 0px; /* mobil: başlık + arama kutusunu birlikte dikeyde kaydırır (artı değer aşağı, eksi değer yukarı) */
     --index-arama-yukseklik: 40px; /* mobil: ana sayfadaki arama kutusunun yüksekliği */
     --index-arama-yazi: 12px; /* mobil: ana sayfadaki arama kutusunun yazı boyutu. Not: iOS Safari, 16px'ten küçük yazılı kutuya dokunulunca sayfayı yakınlaştırabilir */
-    --hero-yazi: 3.5rem; /* mobil: ana sayfa başlığı ("Bugün Ne" / "Pişirelim?" iki satır). Büyütürseniz uzun satır ("Pişirelim?") dar ekrana sığmayabilir */
+    --hero-yazi: 2.8rem; /* mobil: ana sayfa başlığı (dar ekranda yazı kendiliğinden iki satıra iner) */
     --hero-arama-aralik: 83px; /* mobil: başlık ile arama kutusu arasındaki boşluk. Daha yakın için küçültün (örn. 40px), daha uzak için büyütün */
-    --hero-kenar: 10px; /* mobil: başlığın beyaz kenarlığı (yazı boyutunun yaklaşık dörtte biri) */
-    --index-arama-genislik: 170px; /* mobil: ana sayfadaki arama kutusunun genişliği. Daha dar için küçültün (örn. 150px), daha geniş için büyütün */
+      --index-arama-genislik: 170px; /* mobil: ana sayfadaki arama kutusunun genişliği. Daha dar için küçültün (örn. 150px), daha geniş için büyütün */
     --imza-yazi: 22px; /* mobil: header imzası */
   }
 }
@@ -1461,12 +1452,6 @@ ul li::marker {
     padding: 0 16px; /* başlık ekranın kenarlarına yapışmasın */
     box-sizing: border-box;
   }
-  /* Başlık mobilde iki satır olur: "Bugün Ne" / "Pişirelim?". Satır sonu index.html'de h1 içindeki ve data-text içindeki satır sonundan gelir;
-     masaüstünde (normal boşluk kuralı) o satır sonu boşluğa dönüşür, mobilde burada korunur. */
-  .hero-text,
-  .hero-text::after {
-    white-space: pre-line;
-  }
 }
 /* ANA SAYFA HEADER'INDAKİ ARAMA KUTUSU (index.html: .header-arama): masaüstünde görünmez (ana sayfada banner'daki arama kutusu kullanılır).
    Mobilde (768px ve altı) ana sayfa header'ı tarif sayfalarındaki header ile aynıdır: koyu arka plan, solda logo, sağda arama kutusu.
@@ -1534,12 +1519,8 @@ ul li::marker {
   display: inline-block;
   font-family: var(--font-baslik);
   font-size: var(--hero-yazi);
-  /* Alt katman: sadece beyaz kenarlık */
+  /* Alt katman: gradient'in altında kalan düz renk */
   color: #ffdc9c;
-  -webkit-text-stroke: var(--hero-kenar) var(--renk-beyaz);
-  paint-order: stroke fill;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.6)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.09))
 }
 
 /* Üst katman: gradient dolgu */
