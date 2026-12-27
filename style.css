@@ -35,14 +35,19 @@
   font-weight: normal;
   font-style: normal;
 }
-
+@font-face {
+  font-family: "PlayfairDisplay-Regular";
+  src: url("fonts/PlayfairDisplay-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
 /* Yazı tipi değişkenleri: bir yazı tipini değiştirmek için sadece buraya bak */
 :root {
   --font-ana: "Roboto"; /* genel metin, tablo, adımlar */
   --font-ince: "Roboto-Light"; /* ince alt başlıklar */
   --font-kalin: "Roboto-Black"; /* logo */
   --font-dar: "RobotoCondensed-Regular"; /* başlıklar ve arama sonuçları */
-  --font-baslik: Georgia, "Times New Roman", serif; /* ana sayfa büyük başlığı (tırnaklı / serif); cihazda yüklü olan ilk yazı tipi kullanılır */
+  --font-baslik: "PlayfairDisplay-Regular"; /* ana sayfa büyük başlığı (tırnaklı / serif); cihazda yüklü olan ilk yazı tipi kullanılır */
   --font-imza: CanelaBarkPersonal; /* imza */
   --font-ikon: "Font Awesome 6 Free", FontAwesome; /* arama ikonu */
 
