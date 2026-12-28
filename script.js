@@ -60,11 +60,6 @@ const ARAMA_LISTESI = [
   { title: "Patlamış Mısır", url: "patlamis-misir.html" },
   { title: "Bar Kaplama Karameli", url: "bar-kaplma-karameli.html" },
   { title: "Fıstık Ezmesi", url: "fistik-ezmesi.html" },
-  { title: "Tavuk Çorbası", url: "tavuk-corbasi.html" },
-  { title: "Sosis", url: "sosis.html" },
-  { title: "Kıymalı Kol Böreği", url: "kiymali-kol-boregi.html" },
-  { title: "Makarna", url: "makarna.html" },
-  { title: "Domates Sosu", url: "domates-sosu.html" },
 ];
 
 // Arama için metni sadeleştirir: büyük/küçük harf ve Türkçe harf farkı gözetilmez.
@@ -153,6 +148,40 @@ function search(kutu) {
 // =====================================================
 // Açılır/kapanır malzeme açıklamaları (akordeon)
 // =====================================================
+// Açılan açıklama malzeme listesinin (kaydırma alanının) alt kenarından taşacaksa, liste açılma animasyonuyla birlikte yukarı kayar.
+// Malzeme adı satırı görünür alanın üstüne çıkmaz: açıklama çok uzunsa en fazla başlık en üste gelene kadar kaydırılır.
+// Yalnızca masaüstünde çalışır (768px'in üstü): orada liste kendi içinde kayar. Mobilde sayfa kaydığı için dokunulmaz.
+//
+// HASSASİYET AYARLARI (px):
+// ACIKLAMA_ESIK: açıklamanın alt kenarı listenin alt kenarını en fazla bu kadar aşıyorsa liste KAYMAZ. Büyütürseniz kayma daha az (yalnızca belirgin taşmada),
+//   küçültürseniz daha erken tetiklenir; 0 = en küçük taşmada bile kayar. Açılan alanın altında zaten 20px boş şerit olduğundan 20 değeri,
+//   yazının tamamı görünüyorsa kaymayı engeller.
+// ACIKLAMA_ALT_PAY: kayma gerektiğinde, açıklamanın altında listenin alt kenarına kadar bırakılan boşluk.
+const ACIKLAMA_ESIK = 20;
+const ACIKLAMA_ALT_PAY = 20;
+const ACIKLAMA_TAKIP_SURESI = 450; // ms; açılma animasyonu (0.4s, style.css) bitene kadar takip eder
+function aciklamaGorunsun(baslik, aciklama) {
+  if (!window.matchMedia("(min-width: 769px)").matches) return;
+  const kap = baslik.closest(".table-container"); // kaydırma alanı
+  if (!kap) return;
+  // Kaymak gerekip gerekmediğine açıklamanın AÇILMIŞ (son) yüksekliğine bakarak baştan karar verilir; böylece kayma açılmayla birlikte yumuşak ilerler.
+  const sonAlt = aciklama.getBoundingClientRect().top + aciklama.scrollHeight;
+  if (sonAlt - kap.getBoundingClientRect().bottom <= ACIKLAMA_ESIK) return; // yeterince görünür: kaydırma yok
+  const baslangic = performance.now();
+  function kare(simdi) {
+    if (!baslik.classList.contains("active")) return; // arada kapatıldıysa dur
+    const alan = kap.getBoundingClientRect();
+    const fark = aciklama.getBoundingClientRect().bottom - (alan.bottom - ACIKLAMA_ALT_PAY); // taşan miktar
+    if (fark > 0) {
+      const izin = baslik.getBoundingClientRect().top - alan.top; // başlığın üst kenara ulaşana kadar kaydırılabilecek miktar
+      const kay = Math.min(fark, Math.max(izin, 0));
+      if (kay > 0) kap.scrollTop += kay;
+    }
+    if (simdi - baslangic < ACIKLAMA_TAKIP_SURESI) requestAnimationFrame(kare);
+  }
+  requestAnimationFrame(kare);
+}
+
 document.querySelectorAll(".cell-header").forEach((baslik) => {
   baslik.addEventListener("click", (e) => {
     const aciklama = baslik.nextElementSibling;
@@ -164,6 +193,7 @@ document.querySelectorAll(".cell-header").forEach((baslik) => {
     baslik.classList.toggle("active");
     if (baslik.classList.contains("active")) {
       aciklama.style.maxHeight = aciklama.scrollHeight + "px";
+      aciklamaGorunsun(baslik, aciklama); // açılan alan görünür bölgenin dışında kalacaksa liste kendini yukarı kaydırır
     } else {
       aciklama.style.maxHeight = 0;
     }

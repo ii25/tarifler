@@ -217,6 +217,7 @@ function addDropdownRow(options, description = "", dugmeYazisi = "Değiştir") {
       aciklama.innerHTML = options[i].aciklama || description;
       if (kutu.classList.contains("active")) {
         aciklama.style.maxHeight = aciklama.scrollHeight + "px"; // açıksa yeni metne göre yüksekliği güncelle
+        if (typeof aciklamaGorunsun === "function") aciklamaGorunsun(kutu, aciklama); // yeni metin taşarsa liste yukarı kayar (script.js)
       }
     }
   }
