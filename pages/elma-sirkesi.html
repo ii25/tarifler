@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tarifler</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="icon" href="../images/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../images/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="../site.webmanifest" />
+  </head>
+
+  <body>
+    <!-- FULL WIDTH HEADER -->
+    <header class="header">
+      <div class="container header-inner">
+        <div class="header-left">
+          <!-- Logo -->
+          <div
+            class="logo"
+            onclick="window.location.href = '../index.html'"
+            style="cursor: pointer"
+          >
+            <img src="../images/icon-logo.svg" class="logo-icon" />
+            <span class="logo-text">tarifler</span>
+          </div>
+          <!-- Logo. -->
+        </div>
+        <!-- Tarif Başlığı -->
+        <!-- Tek blok: başlığın altında açıklama istiyorsanız <p> satırı kalsın, istemiyorsanız o satırı silin (ya da yorum içine alın).
+           Başka bir değişiklik gerekmez: tek satırlı / iki satırlı görünümü stil kendisi ayarlar. -->
+        <div class="recipe-title">
+          <div class="recipe-title-line">
+            <span></span>
+            <h1>ELMA SİRKESİ</h1>
+            <span></span>
+          </div>
+        </div>
+        <!-- Tarif Başlığı. -->
+        <div class="header-right">
+          <!-- Arama Kutusu -->
+          <div class="search-container">
+            <input
+              type="text"
+              id="searchInput"
+              class="mainLoginInput"
+              placeholder="&#61442;"
+              oninput="search()"
+            />
+            <div id="results" class="results-dropdown"></div>
+          </div>
+          <!-- Arama Kutusu. -->
+        </div>
+      </div>
+    </header>
+    <!-- FULL WIDTH HEADER. -->
+    <!-- Görsel yüksekliği: style.css içindeki --gorsel-yukseklik. Sadece bu sayfa için: <div class="recipe-image" style="--gorsel-yukseklik: 260px"> -->
+    <div class="recipe-image">
+      <img src="../images/elma-sirkesi.png" alt="Elma Sirkesi" />
+    </div>
+    <!-- İçerik -->
+    <div class="container">
+      <!-- Malzemeler Kartı -->
+      <div class="card">
+        <div class="card-header">
+          <div class="icon-text-mal">
+            <img src="../images/icon-mal.svg" class="icon-mal" />
+            <span class="text-mal">Malzemeler</span>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="malzeme-tablosu">
+            <tbody id="malzemeBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Malzemeler Kartı -->
+      <!-- Tarif Kartı -->
+      <div class="card">
+        <div class="card-header">
+          <div class="icon-text-haz">
+            <img src="../images/icon-haz.svg" alt="" class="icon-haz" />
+            <span class="text-haz">Hazırlanışı</span>
+          </div>
+        </div>
+        <div class="table-container">
+          <!-- Hazırlanışı -->
+          <section class="recipe">
+            <div class="genel-bakis">
+              <h3>Genel Bakış</h3>
+              <p>
+                Önce mayalar elma suyundaki şekeri oksijensiz ortamda alkole
+                dönüştürür. Ardından asetik asit bakterileri havadaki oksijenle
+                bu alkolü sirkeye çevirir. İki aşamayı ayırmak daha kontrollü
+                bir fermantasyon sağlar.
+              </p>
+            </div>
+            <ol class="steps">
+              <li>
+                <div class="step-content">
+                  <strong>Ön Hazırlık</strong>
+                  <ul>
+                    <li>
+                      Terazi, termometre, rondo veya rende, sıkma torbası ya da
+                      temiz tülbent, hava kilitli cam fermantasyon kabı, geniş
+                      ağızlı cam kavanoz ve şişeleri hazırlayın.
+                    </li>
+                    <li>
+                      Araçları yıkayıp iyice durulayın ve malzemesine uygun
+                      şekilde dezenfekte edin; istenmeyen mikroorganizmalar
+                      faydalı olanlarla yarışır.
+                    </li>
+                    <li>
+                      Elmaları deterjansız yıkayıp kurulayın, ezik ve çürük
+                      meyveleri ayırın.
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Elma suyunu çıkarın</strong>
+                  <ul>
+                    <li>
+                      Elmaları kabuklarıyla doğrayın, rondoda küçük partiler
+                      halinde parçalayın ve torbada sıkın; hücreler
+                      parçalandıkça daha fazla su ve aroma alınır.
+                      <span class="puf"
+                        >Püreyi 15-20 dakika dinlendirip yeniden sıkarsanız
+                        verim artabilir.</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Alkol fermantasyonunu başlatın</strong>
+                  <ul>
+                    <li>
+                      Suyu fermantasyon kabına alın; köpük taşmasın diye
+                      yaklaşık dörtte bir boşluk bırakın.
+                    </li>
+                    <li>
+                      Mayayı paket talimatına göre ekleyin ve hava kilidini
+                      takın; gaz çıkarken dışarıdan hava girişi sınırlanır.
+                      <span class="puf"
+                        >Sirkeyi şimdi eklemeyin, asit ve sirke bakterileri
+                        alkol aşamasını aksatabilir.</span
+                      >
+                    </li>
+                    <li>
+                      Kabı 18-22 °C sıcaklıkta, güneş almayan bir yerde 2-4
+                      hafta bekletin. Kabarcıklar durup tatlılık kaybolunca bu
+                      aşama büyük ölçüde tamamlanmıştır.
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Sirke fermantasyonuna geçin</strong>
+                  <ul>
+                    <li>
+                      Sıvıyı dipteki tortuyu karıştırmadan geniş ağızlı kavanoza
+                      aktarın ve başlangıç sirkesini ekleyin.
+                    </li>
+                    <li>
+                      Kavanozu en fazla üçte iki doldurup sık dokulu bezle
+                      örtün; geniş yüzey bakterilerin oksijene ulaşmasını
+                      kolaylaştırır.
+                    </li>
+                    <li>
+                      24-30 °C sıcaklıkta 1-3 ay hareket ettirmeden bekletin.
+                      <span class="puf"
+                        >Jölemsi tabaka sirke anası olabilir; tüylü veya renkli
+                        küf görürseniz tamamını atın.</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Olgunluğu kontrol edip şişeleyin</strong>
+                  <ul>
+                    <li>
+                      Alkol kokusu kaybolup belirgin ekşilik oluştuğunda birkaç
+                      hafta arayla tadın; varsa asitlik test kitiyle ölçün.
+                    </li>
+                    <li>
+                      Tat ve asitlik artık değişmiyorsa anayı ayırın, sirkeyi
+                      süzün ve şişeleri ağzına yakın doldurun; uzun süre açık
+                      kalan sirkede bakteriler asetik asidi de tüketebilir.
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  <strong>Servis</strong>
+                  <ul>
+                    <li>
+                      Salata, sos ve marinelerde kullanın. İçecek olarak
+                      tüketecekseniz bol suyla seyreltin.
+                    </li>
+                  </ul>
+                </div>
+              </li>
+            </ol>
+            <div class="bilgi-notlari">
+              <h3>Bilgi Notları</h3>
+              <div class="not-grubu">
+                <h4>Saklama</h4>
+                <ul>
+                  <li>
+                    Kapalı cam şişede, serin ve karanlık yerde saklayın; metal
+                    kapak asitle temas etmesin.
+                  </li>
+                  <li>
+                    Asitliği güvenilir biçimde ölçülmemiş ev sirkesini konserve
+                    veya uzun süreli turşuda kullanmayın.
+                  </li>
+                </ul>
+              </div>
+              <div class="not-grubu">
+                <h4>Besin Öğesi Korunumu</h4>
+                <ul>
+                  <li>
+                    Isıtmamak ve çok ince süzmemek canlı bakterilerin ve
+                    tortunun bir kısmını korur.
+                  </li>
+                  <li>
+                    Sıkma ile posadaki liflerin ve polifenollerin bir bölümü
+                    ayrılır; bu yöntem daha kontrollü fermantasyon karşılığında
+                    bu ödünü verir.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <!-- Hazırlanışı. -->
+          <!-- Püf noktası bilgisi: kayan alanın en sonunda yer alır (Hazırlanışı kısmının altına) -->
+          <div class="info-note">
+            <span class="puf-isareti"></span> renkli yazılar püf noktalarını
+            belirtir.
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Icerik -->
+    <!-- JavaScript -->
+    <!-- Ortak kod: ../recipe.js (satır fonksiyonları ve hesaplama) -->
+    <script src="../recipe.js"></script>
+    <script>
+      // Malzemeler
+      addMainRow(
+        "Elma",
+        "Aroması güçlü, olgun ve ilaçsız yerel çeşitlerden tatlı ile ekşiyi karıştırmak en dengeli sonucu verir; tek çeşit kullanacaksanız mayhoş-tatlı bir sofralık elma seçin. Küflü ve çürük meyve almayın; küçük veya şekli bozuk ama sağlam elmalar uygundur. Meyve suyu yalnızca elmadan geleceği için diğer oranlar ayıklanmamış elma ağırlığına göre hesaplanır.",
+      );
+      addNormalRow(
+        "Şarap veya sider mayası",
+        0.02,
+        "Temiz ve öngörülebilir bir alkol fermantasyonu için sider mayası öne çıkar, beyaz şarap mayası da çok iyi çalışır; ikisi yoksa instant ekmek mayası kullanılabilir, ancak aroması daha hamursu olabilir. Paketin son kullanma tarihine ve saklama koşuluna dikkat edin. Bu küçük miktar fermantasyonu hızlı başlatmaya yeter; fazlası mayamsı tat bırakabilir.",
+      );
+      addNormalRow(
+        "Başlangıç sirkesi",
+        15,
+        "Pastörize edilmemiş, filtrelenmemiş ve asit oranı etiketinde belirtilen doğal elma sirkesi en güvenli tercihtir; güvendiğiniz ev sirkesi de kullanılabilir. Pastörize ürünler canlı bakteri sağlamaz. İkinci aşamada eklenen bu oran sıvıyı asitlendirerek küf riskini azaltır ve sirke bakterilerini aşılar.",
+      );
+      // Malzemeler.
+    </script>
+    <script src="../script.js" defer></script>
+    <!-- JavaScript. -->
+  </body>
+</html>

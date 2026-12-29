@@ -60,6 +60,12 @@ const ARAMA_LISTESI = [
   { title: "Patlamış Mısır", url: "patlamis-misir.html" },
   { title: "Bar Kaplama Karameli", url: "bar-kaplma-karameli.html" },
   { title: "Fıstık Ezmesi", url: "fistik-ezmesi.html" },
+  { title: "Elma Sirkesi", url: "elma-sirkesi.html" },
+  { title: "Sosis", url: "sosis.html" },
+  { title: "Tost", url: "tost.html" },
+  { title: "Mercimek Çorbası", url: "mercimek-corbası.html" },
+  { title: "Ezogelin Çorbası", url: "ezogelin-corbası.html" },
+  { title: "Kuru Fasulye", url: "kuru-fasulye.html" },
 ];
 
 // Arama için metni sadeleştirir: büyük/küçük harf ve Türkçe harf farkı gözetilmez.
