@@ -265,3 +265,106 @@ function golgeKur(img) {
 }
 
 document.querySelectorAll('.recipe-image img').forEach(golgeKur);
+
+// =====================================================
+// Sidebar menü (sağdan açılır; index.html ve tüm tarif sayfalarında ortak)
+// Menü maddelerini değiştirmek için SADECE aşağıdaki listeyi düzenleyin.
+// url: sitenin ANA klasörüne göre yazılır (örn. "index.html", "pages/ekmek.html"); tarif sayfalarında başına "../" otomatik eklenir.
+//      "#" yazılırsa madde şimdilik hiçbir yere gitmez. https:// ile başlayan adresler olduğu gibi kullanılır.
+// Alt menülü madde için url yerine alt listesi yazılır, örneğin:
+//   { title: "Kategoriler", alt: [{ title: "Ekmekler", url: "pages/ekmek.html" }, { title: "Tatlılar", url: "pages/brownie.html" }] }
+// Menü düğmesi header'ın sağ alanına eklenir, menü paneli ve karartma sayfanın sonuna eklenir (HTML dosyalarında ek kod gerekmez).
+// =====================================================
+const MENU_LISTESI = [
+  { title: "Ana Sayfa", url: "index.html" },
+  { title: "Site Hakkında", url: "#" },
+  { title: "İletişim", url: "#" },
+];
+
+function menuKur() {
+  const kok = document.querySelector(".banner") ? "" : "../"; // ana sayfa ana klasörde, tarif sayfaları pages klasöründe
+  const adres = (url) => (!url || url.startsWith("#") || /^https?:/.test(url) ? url || "#" : kok + url);
+  const baglanti = (m) => `<a class="yan-menu-link" href="${adres(m.url)}">${m.title}</a>`;
+
+  const maddeler = MENU_LISTESI.map((m) =>
+    m.alt
+      ? `<li class="yan-menu-grup">
+          <button type="button" class="yan-menu-link yan-menu-ust" aria-expanded="false">${m.title}<span class="yan-ok" aria-hidden="true"></span></button>
+          <div class="yan-alt"><ul>${m.alt.map((a) => `<li>${baglanti(a)}</li>`).join("")}</ul></div>
+        </li>`
+      : `<li>${baglanti(m)}</li>`
+  ).join("");
+
+  const perde = document.createElement("div");
+  perde.className = "yan-menu-perde";
+
+  const menu = document.createElement("aside");
+  menu.className = "yan-menu";
+  menu.id = "yanMenu";
+  menu.setAttribute("aria-label", "Ana menü");
+  menu.innerHTML = `<button type="button" class="yan-menu-kapat" aria-label="Menüyü kapat">&times;</button><nav><ul>${maddeler}</ul></nav>`;
+
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "menu-dugme";
+  dugme.setAttribute("aria-label", "Menüyü aç");
+  dugme.setAttribute("aria-controls", "yanMenu");
+  dugme.setAttribute("aria-expanded", "false");
+  dugme.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
+
+  const hedef = document.querySelector(".header-right");
+  if (hedef) {
+    hedef.append(dugme); // arama kutusunun sağına
+  } else {
+    dugme.classList.add("sabit");
+    document.body.append(dugme);
+  }
+  document.body.append(perde, menu);
+
+  function ac() {
+    // Sayfa kaydırması gizlenince kaydırma çubuğunun yeri boşalır ve sayfa kayar: o genişlik kadar boşlukla dengelenir
+    const cubuk = window.innerWidth - document.documentElement.clientWidth;
+    if (cubuk > 0) document.body.style.paddingRight = cubuk + "px";
+    document.body.style.overflow = "hidden";
+    menu.classList.add("acik");
+    perde.classList.add("acik");
+    dugme.setAttribute("aria-expanded", "true");
+    menu.querySelector(".yan-menu-kapat").focus({ preventScroll: true });
+  }
+  function kapat() {
+    if (!menu.classList.contains("acik")) return;
+    menu.classList.remove("acik");
+    perde.classList.remove("acik");
+    dugme.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    document.body.style.paddingRight = "";
+    dugme.focus({ preventScroll: true });
+  }
+
+  dugme.addEventListener("click", () => (menu.classList.contains("acik") ? kapat() : ac()));
+  perde.addEventListener("click", kapat);
+  menu.querySelector(".yan-menu-kapat").addEventListener("click", kapat);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") kapat();
+  });
+
+  // Maddeye tıklanınca: bağlantıysa menü kapanır; alt menü başlığıysa alt menü açılıp kapanır (aynı anda yalnızca biri açık kalır)
+  menu.addEventListener("click", (e) => {
+    const ust = e.target.closest(".yan-menu-ust");
+    if (ust) {
+      const grup = ust.parentElement;
+      const acilacak = !grup.classList.contains("acik");
+      menu.querySelectorAll(".yan-menu-grup.acik").forEach((g) => {
+        g.classList.remove("acik");
+        g.querySelector(".yan-menu-ust").setAttribute("aria-expanded", "false");
+      });
+      if (acilacak) {
+        grup.classList.add("acik");
+        ust.setAttribute("aria-expanded", "true");
+      }
+      return;
+    }
+    if (e.target.closest("a")) kapat();
+  });
+}
+menuKur();

@@ -35,12 +35,6 @@
   font-weight: normal;
   font-style: normal;
 }
-@font-face {
-  font-family: "CanelaBarkPersonal";
-  src: url("fonts/CanelaBarkPersonal.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-}
 
 /* Yazı tipi değişkenleri: bir yazı tipini değiştirmek için sadece buraya bak */
 :root {
@@ -49,7 +43,6 @@
   --font-kalin: "Roboto-Black"; /* logo */
   --font-dar: "RobotoCondensed-Regular"; /* başlıklar ve arama sonuçları */
   --font-baslik: "PlayfairDisplay-Regular", Georgia, "Times New Roman", serif; /* ana sayfa büyük başlığı (Playfair Display; yüklenemezse Georgia / serif) */
-  --font-imza: CanelaBarkPersonal; /* imza */
   --font-ikon: "Font Awesome 6 Free", FontAwesome; /* arama ikonu */
 
   /* Header yerleşimi (tarif sayfaları) */
@@ -87,7 +80,6 @@
   --buhar-ust: 40%; /* videonun merkezinin üstten konumu: büyüdükçe video aşağı iner */
   --banner-icerik-dikey: 20px; /* ANA SAYFA: "Bugün Ne Pişirelim?" başlığı ile arama kutusunu BİRLİKTE dikeyde kaydırır (masaüstü). Artı değer (örn. 40px) ikisini aşağı, eksi değer (örn. -40px) yukarı kaydırır; 0px şu anki konumdur. Mobil değeri @media bloğundaki :root'ta (mobilde sadece başlık kayar) */
   --hero-arama-aralik: 119px; /* "Bugün Ne Pişirelim?" yazısının altı ile arama kutusunun üstü arasındaki BOŞLUK. Azaltırsanız arama kutusu yukarı çıkar (mobilde banner'da arama kutusu yok) */
-  --imza-yazi: 33px; /* header'daki "Created By" imza yazısı */
   --baslik-dikey-ayar: -0.5px; /* masaüstü iki satırlı başlık bloğunun dikey ince ayarı: üst boşluk fazlaysa eksi değer (blok yukarı çıkar), alt boşluk fazlaysa artı değer (blok aşağı iner). Ekranda yaklaşık 1px'lik adımlarla görünür; 0px tam ortalı (ölçülen) konumdur */
   --baslik-aciklama-bosluk-masaustu: 14px; /* masaüstünde (yazı kutuları kırpıldığı için) başlığın alt çizgisi ile alt açıklamanın harf üst kenarı arasındaki GÖRÜNEN boşluk */
   --baslik-cizgi-dikey: 0px; /* başlığın iki yanındaki süs çizgilerinin dikey ince ayarı (tek blok başlıkta): + değer çizgiyi aşağı, - değer yukarı kaydırır */
@@ -188,7 +180,6 @@
     --buhar-ust: 44%; /* mobil: videonun merkezinin üstten konumu */
     --banner-icerik-dikey: 50px; /* mobil: başlığı dikeyde kaydırır; mobilde banner'da arama kutusu yok, arama header'dadır (artı değer aşağı, eksi değer yukarı) */
     --hero-yazi: 2.6rem; /* mobil: ana sayfa başlığı (dar ekranda yazı kendiliğinden iki satıra iner) */
-    --imza-yazi: 22px; /* mobil: header imzası */
   }
 }
 /* Fontlar. */
@@ -657,12 +648,206 @@ body {
   }
 }
 /* Header Yerleşimi. */
-/* imza */
-.imza {
-  font-family: var(--font-imza);
-  font-size: var(--imza-yazi);
+/* ===== SIDEBAR MENÜ =====
+   Sağdan açılan menü. Menü düğmesi header'daki .header-right alanına (arama kutusunun sağına), menünün kendisi ve karartma katmanı
+   sayfanın sonuna script.js tarafından eklenir (menü maddeleri script.js içindeki MENU_LISTESI'nden gelir).
+   Görünümü değiştirmek için sadece aşağıdaki değişkenleri düzenleyin. */
+:root {
+  --menu-genislik: 280px; /* menü paneli genişliği (dar ekranda ekranın en fazla %85'i) */
+  --menu-arka: rgba(45, 44, 59, 0.97); /* panel arka plan rengi */
+  --menu-yazi-renk: #ffffff; /* menü yazı rengi */
+  --menu-yazi: 18px; /* ana madde yazı boyutu */
+  --menu-alt-yazi: 16px; /* alt madde yazı boyutu */
+  --menu-vurgu: #ff649b; /* üzerine gelince ve açık alt menüde vurgu rengi (logo pembesi) */
+  --menu-cizgi: rgba(255, 255, 255, 0.1); /* maddeler arasındaki ince çizgi */
+  --menu-hover-arka: rgba(255, 255, 255, 0.1); /* üzerine gelince madde arka planı */
+  --menu-perde: rgba(0, 0, 0, 0.45); /* menü açılınca sayfanın üstüne binen karartma */
+  --menu-sure: 0.4s; /* açılma / kapanma süresi */
+  --menu-dugme-boyut: 36px; /* header'daki düğmenin kare boyutu */
+  --menu-dugme-ikon: 22px; /* düğmedeki çizgi simgesinin boyutu */
+  --menu-dugme-renk: rgba(255, 255, 255, 0.85); /* düğme simge rengi */
+  --menu-dugme-aralik: 12px; /* menü düğmesi ile yanındaki arama kutusu arasındaki boşluk */
 }
-/* imza. */
+/* Header'ın sağ alanı: öğeler arası boşluk artık sabit (eskiden ekran genişliğine göre büyüyordu) */
+.header .header-right,
+.index-header .header-right {
+  gap: var(--menu-dugme-aralik);
+}
+.menu-dugme {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--menu-dugme-boyut);
+  height: var(--menu-dugme-boyut);
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--menu-dugme-renk);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu-dugme:hover {
+  background-color: var(--menu-hover-arka);
+  color: #ffffff;
+}
+.menu-dugme:focus-visible,
+.yan-menu-kapat:focus-visible,
+.yan-menu-link:focus-visible {
+  outline: 2px solid var(--menu-vurgu);
+  outline-offset: -2px;
+}
+.menu-dugme svg {
+  width: var(--menu-dugme-ikon);
+  height: var(--menu-dugme-ikon);
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: none;
+}
+/* Header bulunamazsa düğme sağ üst köşeye sabitlenir */
+.menu-dugme.sabit {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  z-index: 1000;
+}
+/* Sayfanın üstüne binen karartma */
+.yan-menu-perde {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: var(--menu-perde);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--menu-sure) ease, visibility 0s linear var(--menu-sure);
+}
+.yan-menu-perde.acik {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--menu-sure) ease, visibility 0s;
+}
+/* Menü paneli (sağdan kayarak gelir) */
+.yan-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2001;
+  box-sizing: border-box;
+  width: min(var(--menu-genislik), 85vw);
+  padding-top: 60px; /* kapatma düğmesine yer */
+  overflow-y: auto;
+  overscroll-behavior: contain; /* menü kayarken arkadaki sayfa kaymaz */
+  background-color: var(--menu-arka);
+  box-shadow: -2px 0 12px rgba(0, 0, 0, 0.25);
+  font-family: var(--font-ana);
+  transform: translateX(100%);
+  visibility: hidden; /* kapalıyken klavye ile de odaklanılamaz */
+  transition: transform var(--menu-sure) ease, visibility 0s linear var(--menu-sure);
+}
+.yan-menu.acik {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform var(--menu-sure) ease, visibility 0s;
+}
+.yan-menu-kapat {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--menu-yazi-renk);
+  font-size: 28px;
+  line-height: 40px;
+  cursor: pointer;
+  transition: color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.yan-menu-kapat:hover {
+  color: var(--menu-vurgu);
+}
+.yan-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* Ana ve alt madde bağlantıları (alt menü başlığı bir düğmedir, ortak stil) */
+.yan-menu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 15px 20px;
+  border: 0;
+  border-bottom: 1px solid var(--menu-cizgi);
+  background: transparent;
+  color: var(--menu-yazi-renk);
+  font: inherit;
+  font-size: var(--menu-yazi);
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase; /* html lang="tr" olduğu için i → İ doğru dönüşür */
+  cursor: pointer;
+  transition: background-color 0.3s ease, padding-left 0.3s ease, color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.yan-menu-link:hover {
+  background-color: var(--menu-hover-arka);
+  padding-left: 24px; /* üzerine gelince hafifçe sağa kayar */
+}
+/* Alt menü: başlığın yanında ok, tıklanınca açılır (aynı anda yalnızca biri açık kalır) */
+.yan-ok {
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+}
+.yan-menu-grup.acik > .yan-menu-link {
+  color: var(--menu-vurgu);
+}
+.yan-menu-grup.acik > .yan-menu-link .yan-ok {
+  transform: rotate(-135deg);
+}
+.yan-alt {
+  display: grid;
+  grid-template-rows: 0fr; /* kapalı */
+  transition: grid-template-rows 0.3s ease;
+}
+.yan-menu-grup.acik > .yan-alt {
+  grid-template-rows: 1fr; /* açık */
+}
+.yan-alt > ul {
+  min-height: 0;
+  overflow: hidden;
+}
+.yan-alt .yan-menu-link {
+  padding: 10px 20px 10px 34px; /* alt maddeler biraz içeride */
+  font-size: var(--menu-alt-yazi);
+}
+.yan-alt .yan-menu-link:hover {
+  padding-left: 38px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .yan-menu,
+  .yan-menu-perde,
+  .yan-alt,
+  .yan-ok,
+  .yan-menu-link {
+    transition: none;
+  }
+}
+/* Sidebar menü. */
 
 /* FULL WIDTH HEADER. */
 
@@ -1457,15 +1642,12 @@ ul li::marker {
 }
 /* ANA SAYFA HEADER'INDAKİ ARAMA KUTUSU (index.html: .header-arama): masaüstünde görünmez (ana sayfada banner'daki arama kutusu kullanılır).
    Mobilde (768px ve altı) ana sayfa header'ı tarif sayfalarındaki header ile aynıdır: koyu arka plan, solda logo, sağda arama kutusu.
-   Bu yüzden mobilde banner'daki arama kutusu kaldırılır, "Created By" imzası gizlenir. */
+   Bu yüzden mobilde banner'daki arama kutusu kaldırılır. */
 .index-header .header-arama {
   display: none;
 }
 @media (max-width: 768px) {
 
-  .index-header .imza {
-    display: none; /* tarif sayfası header'ında imza yok */
-  }
   .index-header .header-arama {
     display: block;
   }
