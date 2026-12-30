@@ -60,12 +60,6 @@ const ARAMA_LISTESI = [
   { title: "Patlamış Mısır", url: "patlamis-misir.html" },
   { title: "Bar Kaplama Karameli", url: "bar-kaplma-karameli.html" },
   { title: "Fıstık Ezmesi", url: "fistik-ezmesi.html" },
-  { title: "Elma Sirkesi", url: "elma-sirkesi.html" },
-  { title: "Sosis", url: "sosis.html" },
-  { title: "Tost", url: "tost.html" },
-  { title: "Mercimek Çorbası", url: "mercimek-corbası.html" },
-  { title: "Ezogelin Çorbası", url: "ezogelin-corbası.html" },
-  { title: "Kuru Fasulye", url: "kuru-fasulye.html" },
 ];
 
 // Arama için metni sadeleştirir: büyük/küçük harf ve Türkçe harf farkı gözetilmez.
@@ -280,6 +274,9 @@ document.querySelectorAll('.recipe-image img').forEach(golgeKur);
 // Alt menülü madde için url yerine alt listesi yazılır, örneğin:
 //   { title: "Kategoriler", alt: [{ title: "Ekmekler", url: "pages/ekmek.html" }, { title: "Tatlılar", url: "pages/brownie.html" }] }
 // Menü düğmesi header'ın sağ alanına eklenir, menü paneli ve karartma sayfanın sonuna eklenir (HTML dosyalarında ek kod gerekmez).
+// Aynı liste ana sayfadaki footer'ın bağlantılarını da oluşturur (alt menülü maddelerde footer'a alt maddeler düz liste olarak eklenir).
+// Bir maddenin yalnızca birinde görünmesi için: sidebar: false (menüde gösterme) veya footer: false (footer'da gösterme), örn.
+//   { title: "İletişim", url: "#", footer: false }
 // =====================================================
 const MENU_LISTESI = [
   { title: "Ana Sayfa", url: "index.html" },
@@ -287,12 +284,30 @@ const MENU_LISTESI = [
   { title: "İletişim", url: "#" },
 ];
 
+// Liste adresini sayfanın konumuna göre düzeltir: ana sayfa ana klasörde, tarif sayfaları pages klasöründe olduğu için onlara "../" eklenir
+function menuAdres(url) {
+  const kok = document.querySelector(".banner") ? "" : "../";
+  return !url || url.startsWith("#") || /^https?:/.test(url) ? url || "#" : kok + url;
+}
+
+// Ana sayfadaki footer bağlantıları (index.html: .footer-menu) aynı listeden oluşturulur
+function footerMenuKur() {
+  const kutu = document.querySelector(".footer-menu");
+  if (!kutu) return;
+  const linkler = [];
+  MENU_LISTESI.forEach((m) => {
+    if (m.footer === false) return;
+    if (m.alt) linkler.push(...m.alt);
+    else linkler.push(m);
+  });
+  kutu.innerHTML = linkler.map((m) => `<a href="${menuAdres(m.url)}">${m.title}</a>`).join("");
+}
+
 function menuKur() {
-  const kok = document.querySelector(".banner") ? "" : "../"; // ana sayfa ana klasörde, tarif sayfaları pages klasöründe
-  const adres = (url) => (!url || url.startsWith("#") || /^https?:/.test(url) ? url || "#" : kok + url);
+  const adres = menuAdres;
   const baglanti = (m) => `<a class="yan-menu-link" href="${adres(m.url)}">${m.title}</a>`;
 
-  const maddeler = MENU_LISTESI.map((m) =>
+  const maddeler = MENU_LISTESI.filter((m) => m.sidebar !== false).map((m) =>
     m.alt
       ? `<li class="yan-menu-grup">
           <button type="button" class="yan-menu-link yan-menu-ust" aria-expanded="false">${m.title}<span class="yan-ok" aria-hidden="true"></span></button>
@@ -328,9 +343,8 @@ function menuKur() {
   document.body.append(perde, menu);
 
   function ac() {
-    // Sayfa kaydırması gizlenince kaydırma çubuğunun yeri boşalır ve sayfa kayar: o genişlik kadar boşlukla dengelenir
-    const cubuk = window.innerWidth - document.documentElement.clientWidth;
-    if (cubuk > 0) document.body.style.paddingRight = cubuk + "px";
+    // Menü açıkken arkadaki sayfa kaymasın (ana sayfada kaydırma html'de, diğer sayfalarda zaten kapalıdır)
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     menu.classList.add("acik");
     perde.classList.add("acik");
@@ -342,8 +356,8 @@ function menuKur() {
     menu.classList.remove("acik");
     perde.classList.remove("acik");
     dugme.setAttribute("aria-expanded", "false");
+    document.documentElement.style.overflow = "";
     document.body.style.overflow = "";
-    document.body.style.paddingRight = "";
     dugme.focus({ preventScroll: true });
   }
 
@@ -374,3 +388,4 @@ function menuKur() {
   });
 }
 menuKur();
+footerMenuKur();

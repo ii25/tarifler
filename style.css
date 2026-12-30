@@ -1620,14 +1620,16 @@ ul li::marker {
   z-index: 0;
 }
 
-/* MOBİLDE ANA SAYFA EKRANA SABİT: banner ekranı tam kapladığı için sayfa aşağı/yukarı kaymaz (masaüstündeki gibi).
-   Yalnızca banner içeren sayfa (ana sayfa) etkilenir; tarif sayfaları mobilde kaydırılmaya devam eder. */
-@media (max-width: 768px) {
-  html:has(.banner),
-  body:has(> .banner) {
-    overflow: hidden; /* sayfa kaydırması kapalı */
-    overscroll-behavior: none; /* kenarlarda "çekince esneme" ve yenileme hareketi engellenir */
-  }
+/* ANA SAYFA KAYDIRMA: banner ekranı tam kaplar, altında footer bulunur; bu yüzden ana sayfa (banner içeren sayfa) hem masaüstünde hem mobilde aşağı kayar.
+   Genel kural (html, body { overflow: hidden }) tarif sayfaları için korunur. Menü açılınca script.js sayfa kaydırmasını geçici olarak kapatır.
+   scrollbar-gutter: kaydırma çubuğunun yeri her zaman ayrılır; menü açılıp sayfa kilitlenince içerik yana kaymaz. */
+html:has(.banner) {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+body:has(> .banner) {
+  overflow: visible;
 }
 /* MOBİL ARKA PLAN GÖRSELİ: 768px ve altında masaüstü görseli (banner-bg.jpg) yerine images/banner-bg-mobile.jpg kullanılır */
 @media (max-width: 768px) {
@@ -1945,3 +1947,175 @@ ul li::marker {
   }
 }
 /* Mobil tarif görseli. */
+
+/* ===== FOOTER (ana sayfa) =====
+   Yapı: iletişim satırı | ince çizgi | sosyal medya simgeleri + site bağlantıları | telif şeridi.
+   Görünümü değiştirmek için sadece aşağıdaki değişkenleri düzenleyin. Metinler, adresler ve bağlantılar index.html içindeki <footer> bölümündedir. */
+:root {
+  --footer-arka: #2b2936; /* ana alanın arka plan rengi (header'ın koyu tonuna yakın) */
+  --footer-telif-arka: #232130; /* en alttaki telif şeridinin arka plan rengi */
+  --footer-yazi: rgba(255, 255, 255, 0.9); /* iletişim yazıları */
+  --footer-soluk: rgba(255, 255, 255, 0.55); /* site bağlantıları ve sosyal medya simgeleri (normal hali) */
+  --footer-telif-yazi: rgba(255, 255, 255, 0.7); /* telif yazısı */
+  --footer-vurgu: #ff649b; /* bağlantılara üzerine gelince verilen renk (logo pembesi) */
+  --footer-cizgi: rgba(255, 255, 255, 0.14); /* ayırıcı ince çizgi */
+  --footer-wp: #7ed184; /* WhatsApp simgesi */
+  --footer-tel: #7ed2e3; /* telefon simgesi */
+  --footer-posta: #ddc582; /* e-posta simgesi */
+  --footer-yazi-boyut: 17px; /* iletişim yazı boyutu */
+  --footer-menu-yazi: 15px; /* site bağlantıları yazı boyutu */
+  --footer-iletisim-ikon: 32px; /* iletişim simgelerinin boyutu */
+  --footer-wp-oran: 1.2; /* WhatsApp simgesinin diğer iki simgeye göre büyütme oranı (görsel olarak eşitlemek için; 1.1 - 1.3 arası deneyin) */
+  --footer-sosyal-ikon: 26px; /* sosyal medya simgelerinin boyutu */
+  --footer-ust-bosluk: 56px; /* iletişim satırının üstündeki boşluk */
+  --footer-alt-bosluk: 40px; /* bağlantı satırının altındaki boşluk (telif şeridinden önce) */
+}
+.site-footer {
+  width: 100%;
+  background-color: var(--footer-arka);
+  color: var(--footer-yazi);
+  font-family: var(--font-ana);
+}
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+.site-footer a:focus-visible {
+  outline: 2px solid var(--footer-vurgu);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+/* İletişim satırı */
+.footer-iletisim {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px clamp(32px, 7vw, 110px); /* dikey boşluk | yatay boşluk (ekran genişliğine göre) */
+  padding: var(--footer-ust-bosluk) 24px 0;
+}
+.footer-iletisim-oge {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--footer-yazi-boyut);
+  transition: color 0.3s ease;
+}
+/* Üç simge de aynı boyutlu bir kutunun ortasında durur; yazılar aynı hizada başlar */
+.footer-iletisim-oge i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--footer-iletisim-ikon);
+  height: var(--footer-iletisim-ikon);
+  font-size: var(--footer-iletisim-ikon);
+  line-height: 1;
+}
+/* WhatsApp simgesinin çizimi diğerlerinden küçük durduğu için biraz büyütülür; (1 = diğerleriyle aynı yazı boyutu) */
+.footer-wp i {
+  font-size: calc(var(--footer-iletisim-ikon) * var(--footer-wp-oran));
+}
+.footer-iletisim-oge:hover {
+  color: var(--footer-vurgu);
+}
+.footer-wp i {
+  color: var(--footer-wp);
+}
+.footer-tel i {
+  color: var(--footer-tel);
+}
+.footer-posta i {
+  color: var(--footer-posta);
+}
+/* Ayırıcı çizgi */
+.footer-cizgi {
+  display: block;
+  width: min(50%, 520px);
+  height: 1px;
+  margin: 40px auto;
+  background: var(--footer-cizgi);
+}
+/* Sosyal medya + site bağlantıları */
+.footer-alt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 0 24px var(--footer-alt-bosluk);
+}
+.footer-sosyal {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+}
+.footer-sosyal a {
+  color: var(--footer-soluk);
+  font-size: var(--footer-sosyal-ikon);
+  line-height: 1;
+  transition: color 0.4s ease;
+}
+.footer-sosyal a:hover {
+  color: var(--footer-vurgu);
+}
+/* Her sosyal medya simgesi üzerine gelince kendi markasının rengine döner */
+.footer-sosyal .fa-facebook:hover { color: #78b3ff; }
+.footer-sosyal .fa-instagram:hover { color: #c778ff; }
+.footer-sosyal .fa-youtube:hover { color: #ff6868; }
+.footer-sosyal .fa-telegram:hover { color: #75d1ff; }
+.footer-menu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 30px;
+}
+.footer-menu a {
+  color: var(--footer-soluk);
+  font-size: var(--footer-menu-yazi);
+  transition: color 0.3s ease;
+}
+.footer-menu a:hover {
+  color: #ffffff;
+}
+/* Telif şeridi */
+.footer-telif {
+  padding: 14px 16px;
+  background-color: var(--footer-telif-arka);
+  color: var(--footer-telif-yazi);
+  font-size: 12px;
+  text-align: center;
+}
+/* Mobil: iletişim bilgileri alt alta, daha küçük boşluklar ve dokunması kolay bağlantılar */
+@media (max-width: 768px) {
+  :root {
+    --footer-ust-bosluk: 40px;
+    --footer-alt-bosluk: 28px;
+    --footer-iletisim-ikon: 28px;
+  }
+  .footer-iletisim {
+    flex-direction: column;
+    align-items: flex-start; /* satırlar (simge + yazı) sola hizalı */
+    gap: 26px; /* satırlar arası boşluk */
+    width: fit-content; /* bloğun kendisi içeriği kadar geniş olur ... */
+    max-width: 100%;
+    margin-inline: auto; /* ... ve sayfada ortalı kalır */
+  }
+  .footer-cizgi {
+    width: 60%;
+    margin: 30px auto;
+  }
+  .footer-alt {
+    gap: 22px;
+  }
+  .footer-sosyal {
+    gap: 28px;
+  }
+  .footer-menu {
+    gap: 4px 22px;
+  }
+  .footer-menu a {
+    padding: 8px 2px; /* dokunma alanı büyür */
+  }
+}
+/* Footer. */
