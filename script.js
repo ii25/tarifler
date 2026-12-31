@@ -389,3 +389,24 @@ function menuKur() {
 }
 menuKur();
 footerMenuKur();
+
+// =====================================================
+// Banner ölçeği: görselin gerçek oranı CSS'e verilir (--banner-oran, style.css "BANNER ÖLÇEĞİ")
+// Böylece pencere büyüyüp küçülünce başlık ve arama kutusu, arka plan görseliyle aynı oranda ölçeklenir.
+// 768px sınırında görsel değiştiği (masaüstü / mobil) için oran o anda kullanılan görsele göre yeniden okunur.
+// =====================================================
+function bannerOraniniAyarla() {
+  const gorsel = document.querySelector(".banner-image");
+  if (!gorsel) return;
+  const eslesme = getComputedStyle(gorsel).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);
+  if (!eslesme) return;
+  const resim = new Image();
+  resim.onload = () => {
+    if (resim.naturalHeight) {
+      document.documentElement.style.setProperty("--banner-oran", (resim.naturalWidth / resim.naturalHeight).toFixed(4));
+    }
+  };
+  resim.src = eslesme[1];
+}
+bannerOraniniAyarla();
+window.matchMedia("(max-width: 768px)").addEventListener("change", bannerOraniniAyarla);

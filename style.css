@@ -68,9 +68,9 @@
   --cam-arka-koyu: #5f5f6ac7; /* tarif sayfalarındaki sonuç kutusunun rengi; son iki hane saydamlık (c7 ≈ %78). Küçültürseniz daha saydam olur ama yazı okunurluğu azalır */
   --cam-arka-acik: #ffffff8c; /* ana sayfadaki sonuç kutusunun rengi; son iki hane saydamlık (8c ≈ %55) */
   /* ANA SAYFA (index.html): masaüstü değerleri; mobil değerleri @media (max-width: 768px) :root bloğunda */
-  --hero-yazi: 4.4rem; /* "Bugün Ne Pişirelim?" yazısının boyutu */
-  --index-arama-yukseklik: 40px; /* ana sayfadaki arama kutusunun yüksekliği. (Tarif sayfalarındaki header arama kutusunun yüksekliği ayrıdır: --arama-yukseklik) */
-  --index-arama-yazi: 12px; /* ana sayfadaki arama kutusunun yazı boyutu ("TARİF ARA" ipucu yazısı ve yazılan metin) */
+  --hero-yazi: 70.4; /* "Bugün Ne Pişirelim?" yazısının boyutu */
+  --index-arama-yukseklik: 40; /* ana sayfadaki arama kutusunun yüksekliği. (Tarif sayfalarındaki header arama kutusunun yüksekliği ayrıdır: --arama-yukseklik) */
+  --index-arama-yazi: 12; /* ana sayfadaki arama kutusunun yazı boyutu ("TARİF ARA" ipucu yazısı ve yazılan metin) */
   --index-arama-genislik: auto; /* ana sayfadaki (banner) arama kutusu kendi doğal genişliğinde kalır (auto); sabit genişlik için örn. 200px yazın */
   /* BUHAR VİDEOSU (ana sayfa, images/steam.mp4): masaüstü değerleri; mobil değerleri @media (max-width: 768px) :root bloğunda.
      Videonun MERKEZ noktası, .banner-video kutusuna göre yüzdeyle belirlenir: o kutu bannerın genişliğinin %98'i, yüksekliğinin %128'i kadardır
@@ -78,8 +78,8 @@
   --buhar-genislik: 605px; /* videonun genişliği (yüksekliği orantılı gelir). Ekrana sığmazsa kutunun genişliğine kadar kendiliğinden küçülür */
   --buhar-sol: 65%; /* videonun merkezinin soldan konumu: büyüdükçe video sağa kayar */
   --buhar-ust: 40%; /* videonun merkezinin üstten konumu: büyüdükçe video aşağı iner */
-  --banner-icerik-dikey: 20px; /* ANA SAYFA: "Bugün Ne Pişirelim?" başlığı ile arama kutusunu BİRLİKTE dikeyde kaydırır (masaüstü). Artı değer (örn. 40px) ikisini aşağı, eksi değer (örn. -40px) yukarı kaydırır; 0px şu anki konumdur. Mobil değeri @media bloğundaki :root'ta (mobilde sadece başlık kayar) */
-  --hero-arama-aralik: 119px; /* "Bugün Ne Pişirelim?" yazısının altı ile arama kutusunun üstü arasındaki BOŞLUK. Azaltırsanız arama kutusu yukarı çıkar (mobilde banner'da arama kutusu yok) */
+  --banner-icerik-dikey: 20; /* ANA SAYFA: "Bugün Ne Pişirelim?" başlığı ile arama kutusunu BİRLİKTE dikeyde kaydırır (masaüstü). Artı değer (örn. 40px) ikisini aşağı, eksi değer (örn. -40px) yukarı kaydırır; 0px şu anki konumdur. Mobil değeri @media bloğundaki :root'ta (mobilde sadece başlık kayar) */
+  --hero-arama-aralik: 119; /* "Bugün Ne Pişirelim?" yazısının altı ile arama kutusunun üstü arasındaki BOŞLUK. Azaltırsanız arama kutusu yukarı çıkar (mobilde banner'da arama kutusu yok) */
   --baslik-dikey-ayar: -0.5px; /* masaüstü iki satırlı başlık bloğunun dikey ince ayarı: üst boşluk fazlaysa eksi değer (blok yukarı çıkar), alt boşluk fazlaysa artı değer (blok aşağı iner). Ekranda yaklaşık 1px'lik adımlarla görünür; 0px tam ortalı (ölçülen) konumdur */
   --baslik-aciklama-bosluk-masaustu: 14px; /* masaüstünde (yazı kutuları kırpıldığı için) başlığın alt çizgisi ile alt açıklamanın harf üst kenarı arasındaki GÖRÜNEN boşluk */
   --baslik-cizgi-dikey: 0px; /* başlığın iki yanındaki süs çizgilerinin dikey ince ayarı (tek blok başlıkta): + değer çizgiyi aşağı, - değer yukarı kaydırır */
@@ -178,8 +178,8 @@
     --buhar-genislik: 300px; /* mobil: buhar videosunun genişliği (ekrana sığmazsa kendiliğinden küçülür) */
     --buhar-sol: 55%; /* mobil: videonun merkezinin soldan konumu */
     --buhar-ust: 44%; /* mobil: videonun merkezinin üstten konumu */
-    --banner-icerik-dikey: 50px; /* mobil: başlığı dikeyde kaydırır; mobilde banner'da arama kutusu yok, arama header'dadır (artı değer aşağı, eksi değer yukarı) */
-    --hero-yazi: 2.6rem; /* mobil: ana sayfa başlığı (dar ekranda yazı kendiliğinden iki satıra iner) */
+    --banner-icerik-dikey: 50; /* mobil: başlığı dikeyde kaydırır; mobilde banner'da arama kutusu yok, arama header'dadır (artı değer aşağı, eksi değer yukarı) */
+    --hero-yazi: 41.6; /* mobil: ana sayfa başlığı (dar ekranda yazı kendiliğinden iki satıra iner) */
   }
 }
 /* Fontlar. */
@@ -1608,6 +1608,42 @@ ul li::marker {
   height: 100dvh; /* banner, ekranın O ANKİ görünen yüksekliğini tam kaplar. Mobilde "100vh" adres çubuğu yüzünden görünen alandan uzundur ve sayfa kayar; "dvh" bunu önler */
   overflow: hidden;
 }
+/* BANNER ÖLÇEĞİ: pencere büyüyüp küçülünce arka plan görseli (cover) ne kadar büyüyüp küçülüyorsa, başlık ve arama kutusu da aynı oranda büyür/küçülür.
+   --bo = "görselin ölçeği / referans penceredeki ölçeği". Referans pencerede (aşağıdaki --banner-ref-...) 1px'dir; dolayısıyla referans pencerede
+   görünüm eskisiyle aynıdır. Başlık/arama kutusu ölçüleri (--hero-yazi, --index-arama-yukseklik, --index-arama-yazi, --hero-arama-aralik,
+   --banner-icerik-dikey) artık birimsiz SAYIDIR: referans penceredeki px değeri. Gerçek boyut = sayı x --bo. */
+:root {
+  --banner-oran: 1.7778; /* masaüstü görselin genişlik / yükseklik oranı (script.js gerçek oranı kendisi yazar; bu değer yalnızca yedektir) */
+  --banner-ref-genislik: 1920; /* ölçülerin tasarlandığı referans pencere genişliği (px, birimsiz) */
+  --banner-ref-yukseklik: 930; /* referans pencere yüksekliği (px, birimsiz) */
+}
+@media (max-width: 768px) {
+  :root {
+    --banner-ref-genislik: 390; /* mobil referans pencere genişliği (px): yukarıdaki mobil ölçüler bu pencerede geçerlidir */
+    --banner-ref-yukseklik: 844; /* mobil referans pencere yüksekliği (px) */
+    --banner-oran: 0.5625; /* mobil görselin genişlik / yükseklik oranı (script.js gerçek oranı kendisi yazar; bu değer yalnızca yedektir) */
+  }
+}
+.banner {
+  --bo: calc(max(100vw, 100dvh * var(--banner-oran)) / max(var(--banner-ref-genislik), var(--banner-ref-yukseklik) * var(--banner-oran)));
+}
+/* BANNER ALT GEÇİŞİ: banner'ın alt kenarı her ekran boyutunda main bölümünün rengine (beyaz) geçiş yapar.
+   Görseldeki beyaz geçiş, pencere şekli değişince (cover) kırpılıp alt kenardan uzaklaşabildiği için buna güvenilmez:
+   bu katman görselden bağımsızdır ve her zaman banner'ın en altında bulunur. Renk, main bölümünün arka planından (--main-arka) gelir. */
+:root {
+  --banner-gecis-yukseklik: 22%; /* geçiş katmanının yüksekliği (banner yüksekliğinin yüzdesi; px de yazılabilir). 0% = geçiş katmanı yok */
+}
+.banner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px; /* alt kenarda ince çizgi kalmasın */
+  height: var(--banner-gecis-yukseklik);
+  background: linear-gradient(to bottom, transparent, var(--main-arka));
+  z-index: 2; /* video (1) ve görselin (0) üstünde, yazı ve arama kutusunun (3) altında */
+  pointer-events: none;
+}
 
 .banner-image {
   position: absolute;
@@ -1691,7 +1727,7 @@ body:has(> .banner) {
   text-align: center;
   z-index: 3;
   position: absolute;
-  top: var(--banner-icerik-dikey); /* başlık + arama kutusu grubunun dikey kaydırması (:root'tan ayarlanır; artı değer aşağı, eksi değer yukarı) */
+  top: calc(var(--banner-icerik-dikey) * var(--bo)); /* başlık + arama kutusu grubunun dikey kaydırması (:root'tan ayarlanır; artı değer aşağı, eksi değer yukarı) */
   height: 70%;
   width: 100%;
 }
@@ -1704,7 +1740,7 @@ body:has(> .banner) {
   position: relative;
   display: inline-block;
   font-family: var(--font-baslik);
-  font-size: var(--hero-yazi);
+  font-size: max(18px, calc(var(--hero-yazi) * var(--bo))); /* görselle birlikte ölçeklenir; en küçük 18px */
   /* Yazının rengi: gradient yazının içine uygulanır */
   background: linear-gradient(135deg, #484ead 0%, #ff8c62 100%);
   -webkit-background-clip: text;
@@ -1767,16 +1803,16 @@ body:has(> .banner) {
 #index-searchInput {
   width: 100%;
   /* margin: üst boşluk = başlık ile arama kutusu arası (:root'taki --hero-arama-aralik) | yanlar: 0 | alt: 5px */
-  font-size: var(--index-arama-yazi); /* yazı boyutu (:root'tan ayarlanır) */
+  font-size: max(9px, calc(var(--index-arama-yazi) * var(--bo))); /* görselle birlikte ölçeklenir */ /* yazı boyutu (:root'tan ayarlanır) */
   border: 1px solid #a2afb1;
   border-radius: 8px;
   outline: none;
   background: linear-gradient(81deg, #9a519c 0%, #65286a 62%);
   color: var(--renk-beyaz);
   text-align: center;
-  height: var(--index-arama-yukseklik); /* kutunun yüksekliği (:root'tan ayarlanır) */
-  margin: var(--hero-arama-aralik) 0 5px;
-  padding: 0 25px;
+  height: calc(var(--index-arama-yukseklik) * var(--bo)); /* görselle birlikte ölçeklenir */ /* kutunun yüksekliği (:root'tan ayarlanır) */
+  margin: calc(var(--hero-arama-aralik) * var(--bo)) 0 5px;
+  padding: 0 calc(25 * var(--bo));
   animation: fadeIn 3s ease-out forwards;
   opacity: 0;
   letter-spacing: 1px;
@@ -1948,6 +1984,154 @@ body:has(> .banner) {
 }
 /* Mobil tarif görseli. */
 
+/* ===== MAIN (ana sayfa içerik bölümü) =====
+   Banner ile footer arasındaki bölüm: bir başlık ve yan yana kartlar (simge, başlık, kısa yazı, "Devamını oku" bağlantısı).
+   Metinler ve simgeler index.html içindeki <main> bölümündedir. Görünümü değiştirmek için aşağıdaki değişkenleri düzenleyin. */
+:root {
+  --main-arka: #ffffff; /* bölümün arka plan rengi */
+  --main-genislik: 1500px; /* içeriğin en fazla genişliği. Sitenin genel container'ıyla (header, tarif kartları) tam hizalamak için 1900px yazın; dar bir görünüm için 1170px */
+  --main-baslik-renk: #6f6f78; /* bölüm başlığı rengi */
+  --main-baslik-boyut: clamp(28px, 4vw, 40px); /* bölüm başlığı yazı boyutu (ekrana göre küçülür) */
+  --main-kart-arka: #f4f4f7; /* kart arka planı */
+  --main-kart-baslik: #686161; /* kart başlığı rengi */
+  --main-kart-yazi: #8a8585; /* kart yazısı rengi */
+  --main-ikon-renk: #9c9c9c; /* simge rengi */
+  --main-ikon-hover: #535353; /* üzerine gelince simge rengi */
+  --main-hover-cizgi: rgba(255, 100, 155, 0.55); /* üzerine gelince kartın etrafında oluşan çizginin rengi */
+  --main-vurgu: #ff649b; /* "Devamını oku" bağlantı rengi (logo pembesi) */
+  --main-ust-bosluk: 0px; /* banner ile bölüm başlığı arasındaki boşluk (0 = banner'ın hemen altında başlar) */
+  --main-alt-bosluk: clamp(80px, 12vw, 140px); /* kartlar ile footer arasındaki boşluk (ekrana göre büyür/küçülür) */
+  --main-kart-aralik: 30px; /* kartlar arası boşluk */
+}
+.main-bolum {
+  display: block;
+  padding: var(--main-ust-bosluk) 0 var(--main-alt-bosluk);
+  background-color: var(--main-arka);
+  font-family: var(--font-ana);
+}
+.main-icerik {
+  box-sizing: border-box;
+  max-width: var(--main-genislik);
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.main-baslik h2 {
+  margin: 0 0 clamp(36px, 6vw, 60px);
+  color: var(--main-baslik-renk);
+  font-size: var(--main-baslik-boyut);
+  font-weight: normal;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase; /* html lang="tr" olduğu için i → İ doğru dönüşür */
+}
+/* Kartlar: masaüstünde 3 sütun */
+.main-liste {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--main-kart-aralik);
+}
+.main-kart {
+  position: relative;
+  box-sizing: border-box;
+  padding: 45px 25px;
+  background-color: var(--main-kart-arka);
+  text-align: center;
+}
+/* Üzerine gelince kartın etrafında köşelerden uzayan ince çizgi */
+.main-kart::before,
+.main-kart::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  width: 0;
+  height: 0;
+  transition: all 0.8s ease;
+  pointer-events: none;
+}
+.main-kart::before {
+  left: 0;
+  bottom: 0;
+  border-bottom: 2px solid transparent;
+  border-left: 2px solid transparent;
+}
+.main-kart::after {
+  right: 0;
+  top: 0;
+  border-top: 2px solid transparent;
+  border-right: 2px solid transparent;
+}
+.main-kart:hover::before,
+.main-kart:hover::after {
+  width: 100%;
+  height: 100%;
+  border-color: var(--main-hover-cizgi);
+}
+.main-ikon {
+  color: var(--main-ikon-renk);
+  font-size: 50px;
+  line-height: 1;
+  transition: color 0.8s ease;
+}
+.main-kart:hover .main-ikon {
+  color: var(--main-ikon-hover);
+}
+.main-kart h3 {
+  margin: 20px 0;
+  color: var(--main-kart-baslik);
+  font-size: 20px;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.main-kart p {
+  margin: 0;
+  color: var(--main-kart-yazi);
+  font-size: 15px;
+  line-height: 23px;
+}
+/* "Devamını oku" bağlantısı (adres eklenene kadar href yok; ekleyince tıklanabilir olur) */
+.main-devam {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--main-vurgu);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.main-devam::after {
+  content: "\2192"; /* → */
+  display: inline-block;
+  margin-left: 6px;
+  transition: transform 0.3s ease;
+}
+.main-devam:hover::after,
+.main-devam:focus-visible::after {
+  transform: translateX(5px);
+}
+.main-devam:focus-visible {
+  outline: 2px solid var(--main-vurgu);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+/* Tablet: 2 sütun, ilk kart tam genişlikte */
+@media (max-width: 991px) {
+  .main-liste {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .main-kart:first-child {
+    grid-column: 1 / -1;
+  }
+}
+/* Mobil: tek sütun */
+@media (max-width: 768px) {
+  .main-liste {
+    grid-template-columns: 1fr;
+  }
+}
+/* Main. */
+
 /* ===== FOOTER (ana sayfa) =====
    Yapı: iletişim satırı | ince çizgi | sosyal medya simgeleri + site bağlantıları | telif şeridi.
    Görünümü değiştirmek için sadece aşağıdaki değişkenleri düzenleyin. Metinler, adresler ve bağlantılar index.html içindeki <footer> bölümündedir. */
@@ -1964,6 +2148,8 @@ body:has(> .banner) {
   --footer-posta: #ddc582; /* e-posta simgesi */
   --footer-yazi-boyut: 17px; /* iletişim yazı boyutu */
   --footer-menu-yazi: 15px; /* site bağlantıları yazı boyutu */
+  --footer-cizgi-aralik: 6px; /* iletişim yazısı ile altında oluşan pembe çizgi arasındaki boşluk */
+  --footer-cizgi-kalinlik: 2px; /* iletişim yazılarının altında üzerine gelince oluşan pembe çizginin kalınlığı */
   --footer-iletisim-ikon: 32px; /* iletişim simgelerinin boyutu */
   --footer-wp-oran: 1.2; /* WhatsApp simgesinin diğer iki simgeye göre büyütme oranı (görsel olarak eşitlemek için; 1.1 - 1.3 arası deneyin) */
   --footer-sosyal-ikon: 26px; /* sosyal medya simgelerinin boyutu */
@@ -2000,7 +2186,15 @@ body:has(> .banner) {
   align-items: center;
   gap: 14px;
   font-size: var(--footer-yazi-boyut);
-  transition: color 0.3s ease;
+}
+/* Üzerine gelince yazının rengi değişmez; altında soldan sağa uzanan pembe bir çizgi oluşur */
+.footer-iletisim-oge span {
+  padding: var(--footer-cizgi-aralik) 0; /* çizgi ile yazı arasındaki boşluk (üst ve altta eşit: yazı simgeyle aynı hizada kalır) */
+  background-image: linear-gradient(var(--footer-vurgu), var(--footer-vurgu));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0 var(--footer-cizgi-kalinlik);
+  transition: background-size 0.35s ease;
 }
 /* Üç simge de aynı boyutlu bir kutunun ortasında durur; yazılar aynı hizada başlar */
 .footer-iletisim-oge i {
@@ -2017,8 +2211,9 @@ body:has(> .banner) {
 .footer-wp i {
   font-size: calc(var(--footer-iletisim-ikon) * var(--footer-wp-oran));
 }
-.footer-iletisim-oge:hover {
-  color: var(--footer-vurgu);
+.footer-iletisim-oge:hover span,
+.footer-iletisim-oge:focus-visible span {
+  background-size: 100% var(--footer-cizgi-kalinlik);
 }
 .footer-wp i {
   color: var(--footer-wp);
