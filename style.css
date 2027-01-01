@@ -47,6 +47,8 @@
 
   /* Header yerleşimi (tarif sayfaları) */
   /* logo ve arama kutusu sütunlarının en küçük genişliği (iki yan sütun hep eşit kalır, başlık ortada durur) */
+  --header-arka: linear-gradient(0.25turn, rgba(43, 41, 54, 0.95), rgba(49, 50, 65, 0.91), rgba(46, 44, 58, 0.95)); /* header arka planı: ana sayfa ve tarif sayfalarında aynı renk */
+  --header-yukseklik: 56px; /* header'ın üst çubuğunun (logo + arama kutusu + menü düğmesi) yüksekliği: masaüstü ve mobilde aynı. Tarif sayfalarının mobildeki başlık şeridi bunun altına eklenir */
   --header-yan-min: 160px;
   /* arama kutusunun en büyük genişliği; sayfa daraldıkça kutu kendiliğinden küçülür */
   --arama-genislik: 200px;
@@ -68,7 +70,7 @@
   --cam-arka-koyu: #5f5f6ac7; /* tarif sayfalarındaki sonuç kutusunun rengi; son iki hane saydamlık (c7 ≈ %78). Küçültürseniz daha saydam olur ama yazı okunurluğu azalır */
   --cam-arka-acik: #ffffff8c; /* ana sayfadaki sonuç kutusunun rengi; son iki hane saydamlık (8c ≈ %55) */
   /* ANA SAYFA (index.html): masaüstü değerleri; mobil değerleri @media (max-width: 768px) :root bloğunda */
-  --hero-yazi: 70.4; /* "Bugün Ne Pişirelim?" yazısının boyutu */
+  --hero-yazi: 62; /* "Bugün Ne Pişirelim?" yazısının boyutu */
   --index-arama-yukseklik: 40; /* ana sayfadaki arama kutusunun yüksekliği. (Tarif sayfalarındaki header arama kutusunun yüksekliği ayrıdır: --arama-yukseklik) */
   --index-arama-yazi: 12; /* ana sayfadaki arama kutusunun yazı boyutu ("TARİF ARA" ipucu yazısı ve yazılan metin) */
   --index-arama-genislik: auto; /* ana sayfadaki (banner) arama kutusu kendi doğal genişliğinde kalır (auto); sabit genişlik için örn. 200px yazın */
@@ -78,13 +80,13 @@
   --buhar-genislik: 605px; /* videonun genişliği (yüksekliği orantılı gelir). Ekrana sığmazsa kutunun genişliğine kadar kendiliğinden küçülür */
   --buhar-sol: 65%; /* videonun merkezinin soldan konumu: büyüdükçe video sağa kayar */
   --buhar-ust: 40%; /* videonun merkezinin üstten konumu: büyüdükçe video aşağı iner */
-  --banner-icerik-dikey: 20; /* ANA SAYFA: "Bugün Ne Pişirelim?" başlığı ile arama kutusunu BİRLİKTE dikeyde kaydırır (masaüstü). Artı değer (örn. 40px) ikisini aşağı, eksi değer (örn. -40px) yukarı kaydırır; 0px şu anki konumdur. Mobil değeri @media bloğundaki :root'ta (mobilde sadece başlık kayar) */
+  --banner-icerik-dikey: 50; /* ANA SAYFA: "Bugün Ne Pişirelim?" başlığı ile arama kutusunu BİRLİKTE dikeyde kaydırır (masaüstü). Artı değer (örn. 40px) ikisini aşağı, eksi değer (örn. -40px) yukarı kaydırır; 0px şu anki konumdur. Mobil değeri @media bloğundaki :root'ta (mobilde sadece başlık kayar) */
   --hero-arama-aralik: 119; /* "Bugün Ne Pişirelim?" yazısının altı ile arama kutusunun üstü arasındaki BOŞLUK. Azaltırsanız arama kutusu yukarı çıkar (mobilde banner'da arama kutusu yok) */
   --baslik-dikey-ayar: -0.5px; /* masaüstü iki satırlı başlık bloğunun dikey ince ayarı: üst boşluk fazlaysa eksi değer (blok yukarı çıkar), alt boşluk fazlaysa artı değer (blok aşağı iner). Ekranda yaklaşık 1px'lik adımlarla görünür; 0px tam ortalı (ölçülen) konumdur */
   --baslik-aciklama-bosluk-masaustu: 14px; /* masaüstünde (yazı kutuları kırpıldığı için) başlığın alt çizgisi ile alt açıklamanın harf üst kenarı arasındaki GÖRÜNEN boşluk */
   --baslik-cizgi-dikey: 0px; /* başlığın iki yanındaki süs çizgilerinin dikey ince ayarı (tek blok başlıkta): + değer çizgiyi aşağı, - değer yukarı kaydırır */
   --arama-yazi: 16px;
-  --arama-yukseklik: 35px;
+  --arama-yukseklik: 40px;
   --kart-ikon: 44px; /* Malzemeler / Hazırlanışı ikonları */
   --kart-baslik-yazi: 20px;
   --malzeme-yazi: 18px; /* malzeme adı ve gram sonucu */
@@ -153,7 +155,6 @@
     --alt-yazi: 10px; /* mobil: başlık alt açıklaması (başlık 18px olduğu için orantılı küçültüldü) */
     --alt-harf-araligi: 2px; /* mobil: alt açıklama harf aralığı */
     --arama-yazi: 16px; /* iOS Safari 16px altındaki kutuya odaklanınca sayfayı yakınlaştırır */
-    --arama-yukseklik: 40px;
     --kart-ikon: 32px;
     --gorsel-kart-bosluk: 16px; /* MOBİL: tarif görseli ile Malzemeler kartı arasındaki ek boşluk. Artırırsanız kart aşağı iner, görselle kart arası açılır; 0px yaparsanız eski görünüme döner */
     --oyuk-derinlik: 40px; /* mobil: oyuğun derinliği. Oyuğun genişliği ayarlanmaz; kartın iki kenarına kadar uzanır (aşağıda .card:first-child::before) */
@@ -179,6 +180,7 @@
     --buhar-sol: 55%; /* mobil: videonun merkezinin soldan konumu */
     --buhar-ust: 44%; /* mobil: videonun merkezinin üstten konumu */
     --banner-icerik-dikey: 50; /* mobil: başlığı dikeyde kaydırır; mobilde banner'da arama kutusu yok, arama header'dadır (artı değer aşağı, eksi değer yukarı) */
+    --hero-mobil-en: 7em; /* mobil: başlığın en fazla genişliği (yazı boyutunun katı). "Bugün Ne" / "Pişirelim?" kırılması için 7em uygundur */
     --hero-yazi: 41.6; /* mobil: ana sayfa başlığı (dar ekranda yazı kendiliğinden iki satıra iner) */
   }
 }
@@ -286,7 +288,7 @@ body {
 /* FULL WIDTH HEADER */
 .header {
   width: 100%;
-  background: linear-gradient(0.25turn, rgba(43, 41, 54, 0.95), rgba(49, 50, 65, 0.91), rgba(46, 44, 58, 0.95));
+  background: var(--header-arka);
   color: var(--renk-beyaz);
 }
 /* Ortak container */
@@ -300,7 +302,7 @@ body {
 .header-inner {
   display: flex;
   align-items: center;
-  height: 50px;
+  height: var(--header-yukseklik);
   padding-left: 1.4rem;
   padding-right: 1.4rem;
 }
@@ -548,7 +550,7 @@ body {
   display: grid;
   grid-template-columns: minmax(var(--header-yan-min), 1fr) auto minmax(var(--header-yan-min), 1fr);
   grid-template-areas: "logo baslik arama";
-  grid-template-rows: minmax(0, 1fr); /* satır, header yüksekliği (50px) kadar olur: öğeler dikeyde tam ortalanır */
+  grid-template-rows: minmax(0, 1fr); /* satır, header yüksekliği (--header-yukseklik) kadar olur: öğeler dikeyde tam ortalanır */
   align-items: center;
   column-gap: 20px;
 }
@@ -604,23 +606,19 @@ body {
 @media (max-width: 768px) {
   .header .header-inner,
   .index-header .header-inner {
-    height: auto;
-    padding: 6px 1rem 0;
+    height: auto; /* yükseklik satırlardan gelir: üst çubuk --header-yukseklik (masaüstüyle aynı), tarif sayfalarında altına başlık şeridi eklenir */
+    padding: 0 1rem;
     grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto auto;
+    grid-template-rows: var(--header-yukseklik) auto;
     grid-template-areas:
       "logo arama"
       "baslik baslik";
-  }
-  /* Ana sayfada başlık satırı yok: alt boşluk bırakılır */
-  .index-header .header-inner {
-    padding-bottom: 6px;
   }
   /* Başlık satırı: header'ın tam genişliğinde, farklı renkli bir şerit */
   .header .recipe-title,
   .header .recipe-title-container-single,
   .header .recipe-title-container-double {
-    margin: 6px -1rem 0;
+    margin: 0 -1rem; /* şerit üst çubuğun hemen altında başlar: koyu alan = üst çubuk (--header-yukseklik), masaüstüyle aynı yükseklik */
     padding: 6px 1rem 8px;
     background: var(--renk-mobil-baslik-arka);
       }
@@ -1598,7 +1596,7 @@ ul li::marker {
   color: rgba(255, 255, 255, 0.541);
   position: absolute;
   z-index: 999;
-  background-color: rgba(40, 38, 61, 0.5); 
+  background: var(--header-arka); /* tarif sayfalarındaki header ile aynı renk (:root --header-arka) */
 }
 
 .banner {
@@ -1676,6 +1674,12 @@ body:has(> .banner) {
   .banner-content {
     padding: 0 16px; /* başlık ekranın kenarlarına yapışmasın */
     box-sizing: border-box;
+  }
+  /* Mobilde başlık her zaman iki satır olur: "Bugün Ne" / "Pişirelim?". Yazı pencereyle birlikte küçülüp büyüdüğü için (--bo)
+     tek satıra sığmayı engelleyen şey sabit bir genişlik sınırıdır: sınır yazı boyutuna bağlı (em) olduğundan her boyutta aynı yerden kırılır.
+     Sınırı --hero-mobil-en belirler (:root'ta): küçültürseniz satırlar daralır (3 satıra inebilir), büyütürseniz tek satıra sığabilir. */
+  .hero-text {
+    max-width: var(--hero-mobil-en);
   }
 }
 /* ANA SAYFA HEADER'INDAKİ ARAMA KUTUSU (index.html: .header-arama): masaüstünde görünmez (ana sayfada banner'daki arama kutusu kullanılır).
