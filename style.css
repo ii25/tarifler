@@ -2136,6 +2136,163 @@ body:has(> .banner) {
 }
 /* Main. */
 
+/* ===== YAPIM AŞAMASINDA SAYFASI (pages/yapim-asamasinda.html) =====
+   Beyaz zeminli, ortada hareketli görsel ve altında yazı bulunan sayfa. Sadece bu sayfanın <html> öğesinde yapim-sayfa sınıfı vardır. */
+:root {
+  --yapim-arka: #ffffff; /* sayfa arka plan rengi */
+  --yapim-gorsel-genislik: 220px; /* hazirlaniyor.gif'in genişliği (ekran dar ise ekranın %70'ini aşmaz) */
+  --yapim-yazi-renk: #6f6f78; /* yazı rengi */
+  --yapim-yazi-boyut: clamp(20px, 3vw, 28px); /* yazı boyutu (ekrana göre küçülüp büyür) */
+  --yapim-aralik: 16px; /* görsel ile yazı arasındaki boşluk */
+  --yapim-link-renk: #ff649b; /* "Ana sayfaya dön" bağlantısının rengi (logo pembesi) */
+  --yapim-link-boyut: 16px; /* bağlantı yazı boyutu */
+  --yapim-link-ust: 12px; /* yazı ile bağlantı arasına eklenen ek boşluk */
+}
+html.yapim-sayfa,
+html.yapim-sayfa body,
+html.hata-sayfa,
+html.hata-sayfa body {
+  background: var(--yapim-arka); /* genel sayfa gradient'ini kapatır */
+  overflow: auto; /* genel "sayfa kaymasın" kuralını bu sayfa için kaldırır (çok küçük ekranlarda içerik kesilmesin) */
+}
+.yapim-icerik,
+.hata-icerik {
+  box-sizing: border-box;
+  min-height: 100vh; /* eski tarayıcılar için yedek */
+  min-height: 100dvh;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--yapim-aralik);
+  text-align: center;
+}
+.yapim-gorsel {
+  display: block;
+  width: var(--yapim-gorsel-genislik);
+  max-width: 70vw;
+  height: auto;
+}
+.yapim-yazi {
+  margin: 0;
+  color: var(--yapim-yazi-renk);
+  font-family: var(--font-ana);
+  font-size: var(--yapim-yazi-boyut);
+  letter-spacing: 0.5px;
+}
+/* Ana sayfaya dönüş bağlantısı: üzerine gelince ok sola kayar ve altında çizgi oluşur */
+.yapim-donus {
+  margin-top: var(--yapim-link-ust);
+  padding: 4px 0;
+  color: var(--yapim-link-renk);
+  font-family: var(--font-ana);
+  font-size: var(--yapim-link-boyut);
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  background-image: linear-gradient(var(--yapim-link-renk), var(--yapim-link-renk));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0 1px;
+  transition: background-size 0.35s ease;
+}
+.yapim-donus::before {
+  content: "\2190"; /* ← */
+  display: inline-block;
+  margin-right: 6px;
+  transition: transform 0.3s ease;
+}
+.yapim-donus:hover,
+.yapim-donus:focus-visible {
+  background-size: 100% 1px;
+}
+.yapim-donus:hover::before,
+.yapim-donus:focus-visible::before {
+  transform: translateX(-4px);
+}
+.yapim-donus:focus-visible {
+  outline: 2px solid var(--yapim-link-renk);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+/* Yapım aşamasında sayfası. */
+
+/* ===== 404 SAYFASI (404.html) =====
+   Yapım aşamasında sayfasıyla aynı düzeni kullanır (beyaz zemin, ortalı içerik); <html> öğesinde hata-sayfa sınıfı vardır.
+   Büyük "404" yazısının ortadaki "0" yerine bir tabak simgesi bulunur. */
+:root {
+  --hata-kod-boyut: clamp(84px, 20vw, 170px); /* "404" yazısının boyutu (ekrana göre küçülüp büyür) */
+  --hata-kod-gradient: linear-gradient(135deg, #484ead 0%, #ff8c62 100%); /* "4" rakamlarının rengi (ana sayfa başlığıyla aynı) */
+  --hata-tabak-renk: #a36985; /* ortadaki tabağın rengi (gradient'in orta tonu) */
+  --hata-baslik-renk: #4a4a55; /* "Aradığınız sayfa bulunamadı" yazısının rengi */
+  --hata-baslik-boyut: clamp(20px, 3.4vw, 28px); /* başlık yazı boyutu */
+  --hata-yazi-renk: #8a8585; /* açıklama yazısı rengi */
+  --hata-dugme-arka: #ff649b; /* düğme arka plan rengi (logo pembesi) */
+  --hata-dugme-hover: #f0487f; /* düğmenin üzerine gelince rengi */
+  --hata-dugme-yazi: #ffffff; /* düğme yazı rengi */
+}
+.hata-kod {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  background: var(--hata-kod-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-family: var(--font-baslik);
+  font-size: var(--hata-kod-boyut);
+  font-weight: normal;
+  font-variant-numeric: lining-nums; /* Playfair Display rakamları varsayılan olarak aşağı sarkar; düz (hizalı) rakam kullanılır */
+  line-height: 1;
+}
+.hata-tabak {
+  flex: 0 0 auto;
+  width: 0.72em;
+  height: 0.72em;
+  margin: 0 0.05em;
+  color: var(--hata-tabak-renk); /* yazı rengi şeffaf olduğu için tabağın rengi ayrıca verilir */
+  -webkit-text-fill-color: initial;
+}
+.hata-baslik {
+  margin: 8px 0 0;
+  color: var(--hata-baslik-renk);
+  font-family: var(--font-ana);
+  font-size: var(--hata-baslik-boyut);
+  letter-spacing: 0.5px;
+}
+.hata-yazi {
+  max-width: 34em;
+  margin: 0;
+  color: var(--hata-yazi-renk);
+  font-family: var(--font-ana);
+  font-size: 16px;
+  line-height: 24px;
+}
+.hata-dugme {
+  margin-top: 14px;
+  padding: 12px 30px;
+  border-radius: 999px;
+  background-color: var(--hata-dugme-arka);
+  color: var(--hata-dugme-yazi);
+  font-family: var(--font-ana);
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.hata-dugme:hover,
+.hata-dugme:focus-visible {
+  background-color: var(--hata-dugme-hover);
+  transform: translateY(-2px);
+}
+.hata-dugme:focus-visible {
+  outline: 2px solid var(--hata-dugme-hover);
+  outline-offset: 3px;
+}
+/* 404 sayfası. */
+
 /* ===== FOOTER (ana sayfa) =====
    Yapı: iletişim satırı | ince çizgi | sosyal medya simgeleri + site bağlantıları | telif şeridi.
    Görünümü değiştirmek için sadece aşağıdaki değişkenleri düzenleyin. Metinler, adresler ve bağlantılar index.html içindeki <footer> bölümündedir. */

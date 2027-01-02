@@ -280,8 +280,8 @@ document.querySelectorAll('.recipe-image img').forEach(golgeKur);
 // =====================================================
 const MENU_LISTESI = [
   { title: "Ana Sayfa", url: "index.html" },
-  { title: "Site Hakkında", url: "#" },
-  { title: "İletişim", url: "#" },
+  { title: "Site Hakkında", url: "pages/yapim-asamasinda.html" },
+  { title: "İletişim", url: "pages/yapim-asamasinda.html" },
 ];
 
 // Liste adresini sayfanın konumuna göre düzeltir: ana sayfa ana klasörde, tarif sayfaları pages klasöründe olduğu için onlara "../" eklenir

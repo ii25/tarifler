@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr" class="hata-sayfa">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Sayfa Bulunamadı - Tarifler</title>
+  <!-- 404 sayfası her derinlikteki (yanlış yazılmış) adresten açılabilir; bu yüzden tüm yollar "/tarifler/" ile başlayan MUTLAK yollardır.
+       Site özel bir alan adına taşınırsa (örn. tarifsitesi.com) "/tarifler/" kısımlarını silin: /style.css, /images/favicon.ico, /index.html -->
+  <link rel="stylesheet" href="/tarifler/style.css">
+  <link rel="icon" href="/tarifler/images/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/tarifler/images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/tarifler/images/apple-touch-icon.png" />
+  <link rel="manifest" href="/tarifler/site.webmanifest" />
+</head>
+
+<body>
+  <!-- 404 sayfası: "4 [tabak] 4", kısa açıklama ve ana sayfaya dönüş düğmesi. Görünüm için style.css içindeki "404 SAYFASI" bölümüne bakın. -->
+  <main class="hata-icerik">
+    <h1 class="hata-kod" aria-label="404">
+      <span aria-hidden="true">4</span>
+      <svg class="hata-tabak" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="7" />
+        <circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5" />
+        <path d="M24 38a29 29 0 0 1 15-13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.5" />
+      </svg>
+      <span aria-hidden="true">4</span>
+    </h1>
+    <p class="hata-baslik">Aradığınız sayfa bulunamadı</p>
+    <p class="hata-yazi">Adres yanlış yazılmış olabilir ya da sayfa taşınmış veya kaldırılmış olabilir.</p>
+    <a class="hata-dugme" href="/tarifler/index.html">Ana sayfaya dön</a>
+  </main>
+</body>
+
+</html>
