@@ -2144,9 +2144,6 @@ body:has(> .banner) {
   --yapim-yazi-renk: #6f6f78; /* yazı rengi */
   --yapim-yazi-boyut: clamp(20px, 3vw, 28px); /* yazı boyutu (ekrana göre küçülüp büyür) */
   --yapim-aralik: 16px; /* görsel ile yazı arasındaki boşluk */
-  --yapim-link-renk: #ff649b; /* "Ana sayfaya dön" bağlantısının rengi (logo pembesi) */
-  --yapim-link-boyut: 16px; /* bağlantı yazı boyutu */
-  --yapim-link-ust: 12px; /* yazı ile bağlantı arasına eklenen ek boşluk */
 }
 html.yapim-sayfa,
 html.yapim-sayfa body,
@@ -2181,44 +2178,11 @@ html.hata-sayfa body {
   font-size: var(--yapim-yazi-boyut);
   letter-spacing: 0.5px;
 }
-/* Ana sayfaya dönüş bağlantısı: üzerine gelince ok sola kayar ve altında çizgi oluşur */
-.yapim-donus {
-  margin-top: var(--yapim-link-ust);
-  padding: 4px 0;
-  color: var(--yapim-link-renk);
-  font-family: var(--font-ana);
-  font-size: var(--yapim-link-boyut);
-  letter-spacing: 0.5px;
-  text-decoration: none;
-  background-image: linear-gradient(var(--yapim-link-renk), var(--yapim-link-renk));
-  background-repeat: no-repeat;
-  background-position: left bottom;
-  background-size: 0 1px;
-  transition: background-size 0.35s ease;
-}
-.yapim-donus::before {
-  content: "\2190"; /* ← */
-  display: inline-block;
-  margin-right: 6px;
-  transition: transform 0.3s ease;
-}
-.yapim-donus:hover,
-.yapim-donus:focus-visible {
-  background-size: 100% 1px;
-}
-.yapim-donus:hover::before,
-.yapim-donus:focus-visible::before {
-  transform: translateX(-4px);
-}
-.yapim-donus:focus-visible {
-  outline: 2px solid var(--yapim-link-renk);
-  outline-offset: 4px;
-  border-radius: 4px;
-}
 /* Yapım aşamasında sayfası. */
 
 /* ===== 404 SAYFASI (404.html) =====
    Yapım aşamasında sayfasıyla aynı düzeni kullanır (beyaz zemin, ortalı içerik); <html> öğesinde hata-sayfa sınıfı vardır.
+   .hata-dugme ("Ana sayfaya dön" düğmesi) yapım aşamasında sayfasında da kullanılır: görünümünü buradaki --hata-dugme-... değişkenleri belirler.
    Büyük "404" yazısının ortadaki "0" yerine bir tabak simgesi bulunur. */
 :root {
   --hata-kod-boyut: clamp(84px, 20vw, 170px); /* "404" yazısının boyutu (ekrana göre küçülüp büyür) */
